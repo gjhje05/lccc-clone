@@ -1,0 +1,283 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+}
+
+/* 
+html {
+    font-size: 100px;
+} */
+
+body,
+div,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+input {
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* 去除列表默认样式 */
+ul,
+ol {
+    list-style: none;
+}
+
+input {
+    outline: none;
+}
+
+em,
+i {
+    font-style: normal;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+a:link {
+    text-decoration: none !important;
+}
+
+a:visited {
+    text-decoration: none !important;
+}
+
+a:active {
+    text-decoration: none !important;
+}
+
+a:focus {
+    text-decoration: none !important;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent
+}
+
+:root {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+img {
+    vertical-align: middle;
+}
+
+
+.zsbox {
+    /* width: 100vw; */
+    width: 7.5rem;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-image: url(../image/zsbg.jpg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    /* padding: 1.4rem .45rem 0; */
+    padding: 0.8rem .45rem 0;
+}
+
+.zsbox .logo {
+    width: 4.74rem;
+    height: .8rem;
+    display: flex;
+}
+
+.zsbox .logo img {
+    width: 100%;
+    height: 100%;
+}
+
+.zsbox .title {
+    font-size: .54rem;
+    font-weight: 500;
+    line-height: .6329rem;
+    text-align: center;
+    color: #E32222;
+    margin-bottom: .29rem;
+}
+
+.zsbox .title2 {
+    font-size: .38rem;
+    font-weight: 400;
+    line-height: .48rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    color: #000000;
+}
+
+.zsbox .title3 {
+    font-size: .22rem;
+    font-weight: 400;
+    line-height: .48rem;
+    text-align: center;
+    color: #000000;
+}
+
+.querycontent {
+    margin-top: .72rem;
+}
+
+.enquiry {
+    margin-top: .63rem;
+}
+
+.enquiry .putin {
+    position: relative;
+    display: flex;
+    margin-bottom: .51rem;
+}
+
+.enquiry .putin .label {
+    position: absolute;
+    top: 50%;
+    left: .39rem;
+    transform: translateY(-50%);
+    font-size: .28rem;
+    font-weight: 400;
+    line-height: .3282rem;
+    text-align: left;
+    color: #333333;
+}
+
+.enquiry .putin input[type='text'] {
+    padding-left: 0.3rem;
+    background-color: #fff;
+    border: none;
+    width: 100%;
+    height: 1rem;
+    font-size: .28rem;
+    border-radius: .14rem;
+}
+
+.operation input[type='button'],
+.operation .yz,
+.operation .cancel {
+    display: block;
+    width: 100%;
+    background-color: #fff;
+    border-radius: .14rem;
+    border: none;
+    height: 1rem;
+    margin-bottom: .25rem;
+
+    font-size: .28rem;
+    font-weight: 300;
+    line-height: .3282rem;
+}
+
+.operation input[type='button']:first-of-type,
+.operation .yz,
+.operation .back {
+    background-color: #E32222;
+    color: #fff;
+}
+
+.resnum {
+    font-size: .28rem;
+    font-weight: 300;
+    line-height: .3282rem;
+    text-align: left;
+    color: #333333;
+    margin-bottom: .35rem;
+}
+
+.resnum span {
+    color: #E32222;
+}
+
+.enquiry .list {
+    margin-bottom: .51rem;
+}
+
+.enquiry .list .item {
+    padding-bottom: .4rem;
+    margin-bottom: .39rem;
+    border-bottom: 1px solid #FFFFFF;
+}
+
+.enquiry .list .item:last-of-type {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.enquiry .umsg {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    width: 100%;
+    height: 1rem;
+    border-radius: .14rem;
+    margin-bottom: .25rem;
+}
+
+.enquiry .umsg:last-of-type {
+    margin-bottom: 0;
+}
+
+.enquiry .umsg .label {
+    width: 2.14rem;
+    padding-left: .39rem;
+    font-size: .28rem;
+    font-weight: 400;
+    line-height: .3282rem;
+    text-align: left;
+    color: #333333;
+}
+
+.enquiry .umsg .h2 {
+    font-size: .28rem;
+    font-weight: 300;
+    line-height: .3282rem;
+    text-align: left;
+    color: #333333;
+}
+
+.zsbox {
+    position: relative;
+    padding-bottom: 1.55rem;
+}
+
+.copyright {
+    position: absolute;
+    height: 1.55rem;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    font-size: .24rem;
+    font-weight: 300;
+    line-height: .2813rem;
+    text-align: center;
+    color: #999999;
+    padding-top: .46rem;
+}
+.operation .back {
+    margin-bottom: 0 !important; 
+}
+
+#header11,#mhead,.mfooter,.foot {
+    display: none !important;
+}
+
+.copyright a {
+    color: #999999;
+    line-height: 2.5;
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>📊 管理后台</h2><p>欢迎, {{ username }}</p></div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item">📊 仪表盘</a>
+                <a href="/admin/articles" class="nav-item">📰 文章管理</a>
+                <a href="/admin/categories" class="nav-item active">📁 分类管理</a>
+                <a href="/admin/members" class="nav-item">🏛️ 理事单位</a>
+                <a href="/admin/messages" class="nav-item">💬 留言管理</a>
+                <a href="/admin/settings" class="nav-item">⚙️ 系统设置</a>
+                <a href="/admin/page-settings" class="nav-item">📄 页面内容设置</a>
+                <a href="/admin/banners" class="nav-item">🖼️ 轮播管理</a>
+                <a href="/admin/backup" class="nav-item">💾 数据备份</a>
+                <a href="#" class="nav-item" onclick="logout()">🚪 退出登录</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            
+            <table class="admin-table" id="catTable">
+                <thead><tr><th>ID</th><th>名称 (中文)</th><th>名称 (老挝语)</th><th>排序</th><th>操作</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+
+    <div class="modal" id="catModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeCatEditor()">&times;</span>
+            <h2 id="catEditorTitle">新建分类</h2>
+            <form id="catForm">
+                <input type="hidden" id="catEditId" value="0">
+                <div class="form-group"><label>名称 (中文) *</label><input type="text" id="catName" required></div>
+                <div class="form-group"><label>名称 (老挝语)</label><input type="text" id="catNameLo"></div>
+                <div class="form-group"><label>排序</label><input type="number" id="catSort" value="0"></div>
+                <button type="submit" class="btn btn-primary">保存</button>
+                <button type="button" class="btn" onclick="closeCatEditor()">取消</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        async function logout() { await fetch('/api/auth/logout', {method:'POST'}); window.location.href='/admin/login'; }
+
+        async function loadCats() {
+            const resp = await fetch('/api/categories');
+            const data = await resp.json();
+            const tbody = document.querySelector('#catTable tbody');
+            tbody.innerHTML = data.data.map(c => `<tr>
+                <td>${c.id}</td>
+                <td>${c.name}</td>
+                <td>${c.name_lo || '-'}</td>
+                <td>${c.sort_order}</td>
+                <td class="action-cell">
+                    <button class="btn-sm" onclick="editCat(${c.id})">✏️</button>
+                    <button class="btn-sm btn-danger" onclick="deleteCat(${c.id})">🗑️</button>
+                </td>
+            </tr>`).join('');
+        }
+
+        function showCatEditor() {
+            document.getElementById('catEditorTitle').textContent = '新建分类';
+            document.getElementById('catEditId').value = 0;
+            document.getElementById('catName').value = '';
+            document.getElementById('catNameLo').value = '';
+            document.getElementById('catSort').value = 0;
+            document.getElementById('catModal').style.display = 'flex';
+        }
+
+        function closeCatEditor() { document.getElementById('catModal').style.display = 'none'; }
+
+        async function editCat(id) {
+            const resp = await fetch('/api/categories');
+            const data = await resp.json();
+            const cat = data.data.find(c => c.id === id);
+            if (!cat) return;
+            document.getElementById('catEditorTitle').textContent = '编辑分类';
+            document.getElementById('catEditId').value = cat.id;
+            document.getElementById('catName').value = cat.name;
+            document.getElementById('catNameLo').value = cat.name_lo || '';
+            document.getElementById('catSort').value = cat.sort_order;
+            document.getElementById('catModal').style.display = 'flex';
+        }
+
+        async function deleteCat(id) {
+            if (!confirm('确定删除？')) return;
+            const resp = await fetch(`/api/categories/${id}`, {method:'DELETE'});
+            const data = await resp.json();
+            alert(data.msg);
+            if (data.code === 0) loadCats();
+        }
+
+        document.getElementById('catForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('catEditId').value;
+            const body = {name: document.getElementById('catName').value, name_lo: document.getElementById('catNameLo').value, sort_order: parseInt(document.getElementById('catSort').value)};
+            const method = id === '0' ? 'POST' : 'PUT';
+            const url = id === '0' ? '/api/categories' : `/api/categories/${id}`;
+            const resp = await fetch(url, {method, headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+            const data = await resp.json();
+            alert(data.msg);
+            if (data.code === 0) { closeCatEditor(); loadCats(); }
+        });
+
+        loadCats();
+    </script>
+</body>
+</html>

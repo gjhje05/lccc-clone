@@ -1,0 +1,50 @@
+﻿
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+{% include "_head.html" %}
+<body>
+    <div method="post"  id="form1">
+
+
+
+    
+            <style type="text/css">
+                #allmap
+                {
+                    width: 100%;
+                    height: 627px;
+                }
+            </style>
+            <div class="map" id="allmap">
+            </div>
+            <script src="/static/js/maps.js"></script>
+            <script type="text/javascript">
+                // 在页面加载完成后执行的函数
+                window.onload = function () {
+                    // 创建地图实例
+                    var map = new AMap.Map('allmap', {
+                        resizeEnable: true,
+                        center: [106.826318,-6.230408],
+                        zoom: 14,
+                        lang: "en"
+                    });
+                    var marker = new AMap.Marker({
+                        position: map.getCenter(),
+
+                        offset: new AMap.Pixel(-13, -30)
+                    });
+                    marker.setMap(map);
+
+
+                    marker.setLabel({
+                        offset: new AMap.Pixel(20, 20),
+                        direction: 'right'
+                    });
+                }
+            </script>
+        
+    </div>
+{% include "_footer.html" %}
+</body>
+</html>

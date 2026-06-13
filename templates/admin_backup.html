@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据备份 - 管理后台</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>📊 管理后台</h2><p>欢迎, {{ username }}</p></div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item">📊 仪表盘</a>
+                <a href="/admin/articles" class="nav-item">📰 文章管理</a>
+                <a href="/admin/categories" class="nav-item">📁 分类管理</a>
+                <a href="/admin/members" class="nav-item">🏛️ 理事单位</a>
+                <a href="/admin/messages" class="nav-item">💬 留言管理</a>
+                <a href="/admin/settings" class="nav-item">⚙️ 系统设置</a>
+                <a href="/admin/page-settings" class="nav-item">📄 页面内容设置</a>
+                <a href="/admin/banners" class="nav-item">🖼️ 轮播管理</a>
+                <a href="/admin/backup" class="nav-item active">💾 数据备份</a>
+                <a href="#" class="nav-item" onclick="logout()">🚪 退出登录</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="admin-header">
+                <h1>💾 数据备份与恢复</h1>
+            </div>
+
+            <div style="background:#fff;border-radius:8px;padding:30px;box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+                <div style="display:flex;gap:16px;margin-bottom:24px;">
+                    <button class="btn btn-primary" onclick="createBackup()">📦 创建备份</button>
+                    <span id="backupMsg" style="line-height:36px;font-size:14px;color:#c8102e;"></span>
+                </div>
+
+                <hr style="margin:20px 0;border:none;border-top:1px solid #eee;">
+
+                <h3 style="margin-bottom:16px;font-size:16px;color:#1a3a5c;">📋 备份列表</h3>
+                <table class="admin-table" id="backupTable">
+                    <thead>
+                        <tr>
+                            <th>文件名</th>
+                            <th>大小</th>
+                            <th>创建时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="backupList">
+                        {% for b in backups %}
+                        <tr>
+                            <td>{{ b.name }}</td>
+                            <td>{{ b.size }}</td>
+                            <td>{{ b.created }}</td>
+                            <td>
+                                <a href="/api/backup/download/{{ b.name }}" class="btn btn-sm" style="padding:4px 12px;font-size:12px;">⬇️ 下载</a>
+                                <button class="btn btn-sm" style="padding:4px 12px;font-size:12px;background:#c8102e;color:#fff;" onclick="restoreBackup('{{ b.name }}')">↩️ 恢复</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function logout() { await fetch('/api/auth/logout', {method:'POST'}); window.location.href='/admin/login'; }
+
+        async function createBackup() {
+            const msg = document.getElementById('backupMsg');
+            msg.textContent = '正在备份...';
+            const resp = await fetch('/api/backup', {method:'POST'});
+            const data = await resp.json();
+            if (data.code === 0) {
+                msg.textContent = '✅ 备份成功！' + data.data.name;
+                setTimeout(() => location.reload(), 1000);
+            } else {
+                msg.textContent = '❌ 备份失败: ' + data.msg;
+            }
+        }
+
+        async function restoreBackup(filename) {
+            if (!confirm('确定要从 ' + filename + ' 恢复数据？当前数据将被覆盖！')) return;
+            const msg = document.getElementById('backupMsg');
+            msg.textContent = '正在恢复...';
+            const resp = await fetch('/api/backup/restore', {
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({filename: filename})
+            });
+            const data = await resp.json();
+            if (data.code === 0) {
+                msg.textContent = '✅ 恢复成功！';
+            } else {
+                msg.textContent = '❌ 恢复失败: ' + data.msg;
+            }
+        }
+    </script>
+</body>
+</html>

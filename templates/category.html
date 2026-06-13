@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+{% include "_head.html" %}
+<body>
+    {% include "_header.html" %}
+    {% include "_mobile_header.html" %}
+
+    <!-- 子页面横幅 -->
+    <div class="msban dytoptu">
+        <img class="isdisimg" src="{{ settings.get('cat' ~ cat.id ~ '_banner', '/static/image/newsBg.jpg') }}" alt="">
+        <div class="ttxxtt">
+            {% set cat_title_key = 'cat' ~ cat.id ~ '_title' %}
+            {% set cat_sub_key = 'cat' ~ cat.id ~ '_subtitle' %}
+            <div class="text2 wow fadeInUp" data-wow-duration="0.4s" data-wow-delay="0.4s">{{ settings.get(cat_title_key, cat.name) }}</div>
+            <div class="text22 wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.6s">{{ settings.get(cat_sub_key, '') }}</div>
+        </div>
+    </div>
+
+    <!-- 新闻列表 -->
+    <div class="nwidth" style="padding: 0.4rem 0;">
+        {% if articles %}
+        {% for article in articles %}
+        <div class="xinwenlist wow fadeIn animated" data-wow-duration="0.6s" data-wow-delay="0.2s">
+            <a href="/article/{{ article.id }}" title="{{ article.title }}">
+                <img src="{% if article.cover_image %}{{ article.cover_image }}{% else %}/static/image/G_006.jpg{% endif %}" alt="{{ article.title }}">
+            </a>
+            <div>
+                <a href="/article/{{ article.id }}" title="{{ article.title }}">
+                    <h6>{{ article.title }}<span>{{ article.created_at[:10] }}</span></h6>
+                    <span class="mdates">{{ article.created_at[:10] }}</span>
+                    <p>{{ article.summary[:120] }}{% if article.summary|length > 120 %}...{% endif %}</p>
+                </a>
+                <a class="mover" href="/article/{{ article.id }}"><span>查看更多 &gt;</span></a>
+            </div>
+        </div>
+        {% endfor %}
+        
+        <!-- 分页 -->
+        <div class="pagination" style="text-align:center;margin-top:0.4rem;">
+            {% set total_pages = ((total + per_page - 1) // per_page) %}
+            {% for p in range(1, total_pages + 1) %}
+            <a href="/category/{{ cat.id }}?page={{ p }}" class="page-link {% if p == page %}active{% endif %}">{{ p }}</a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align:center;padding:1rem 0;color:#999;">暂无内容</div>
+        {% endif %}
+    </div>
+
+    {% include "_footer.html" %}
+    <script>
+        function toggleMenu() { document.getElementById('navMenu').classList.toggle('active'); }
+    </script>
+
+<script>
+var flag1 = false
+
+$('.search11').click(function() {
+    $(this).toggleClass('cur');
+    if ($(this).hasClass('cur')) {
+        $('.search11').attr('src', '/static/picture/delte.png')
+        $('.inputs').fadeIn();
+    } else {
+        $('.inputs').fadeOut();
+        $('.search11').attr('src', '/static/picture/search (1).png')
+    }
+})
+
+$('.caidan').click(function() {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.droplist').fadeIn();
+        $('.caidan').attr('src', '/static/picture/delte.png')
+    } else {
+        $('.droplist').fadeOut();
+        $('.caidan').attr('src', '/static/picture/muen.png')
+    }
+});
+
+$('.droplist').on('click', 'li>a', function(e) {
+    var li = $(this).parent('li');
+    if (li.find('ul').length > 0) {
+        li.siblings().find('ul').hide();
+        li.siblings().children('a').removeClass('current');
+        $(this).toggleClass('current');
+        li.find('ul').stop(true, true).slideToggle();
+        e.preventDefault();
+    }
+})
+</script>
+
+
+<script>
+$(function() {
+    var tids;
+    var flag = false;
+
+    $('.headtab>li').hover(function() {
+        clearTimeout(tids)
+        tids = setTimeout(() => {
+            $(this).find('.tabs-box').stop().slideDown()
+        }, 100)
+    }, function() {
+        clearTimeout(tids)
+        $('.tabs-box').hide()
+    })
+
+    var wind = $(window).width()
+
+    if (wind > 750) {
+        $('.headsuper .rig .imgbox').hover(function() {
+            $(this).find('.xlsbox').stop().fadeIn(500)
+        }, function() {
+            $(this).find('.xlsbox').stop().hide()
+        })
+    } else {
+        $('.headsuper .rig .imgbox').click(function() {
+            $(this).find('.xlsbox').stop().toggle()
+        })
+    }
+
+    if (wind > 750) {
+        $('.toLinks').hover(function() {
+            $(this).find('.linksSelect').stop().slideDown()
+            $('.linksxzk').addClass('on')
+        }, function() {
+            $(this).find('.linksSelect').stop().hide()
+            $('.linksxzk').removeClass('on')
+        })
+    } else {
+        $('.toLinks').click(function() {
+            $(this).find('.linksSelect').stop().toggle()
+            $('.linksxzk').toggleClass('on')
+        })
+    }
+})
+
+$('.sbox').mouseover(function() {
+    $('.tabs-box').hide()
+})
+
+$('.searchicon').click(function() {
+    flag = !flag
+    if (flag) {
+        $('.searchicons').attr('src', '/static/picture/del.png')
+        $('.searchicon').attr('src', '/static/picture/del.png')
+        $('.headtab').hide()
+        $('.headtab1').show()
+    } else {
+        $('.searchicons').attr('src', '/images/search(1).png')
+        $('.searchicon').attr('src', '/images/search(2).png')
+        $('.headtab1').hide()
+        $('.headtab').show()
+    }
+})
+
+$('.head').mouseover(function() {
+    $('.head').attr("class", 'head1')
+})
+
+$('.sbox').mouseover(function() {
+    $('.head1').attr("class", 'head')
+})
+
+$('.gzherm1').mouseenter(function() {
+    $('.gzhkunag1').fadeIn("slow")
+})
+$('.gzherm1').mouseleave(function() {
+    $('.gzhkunag1').hide()
+})
+
+$('.yuyanqiehuan1').mouseenter(function() {
+    $('.xuanyy').fadeIn("slow")
+})
+$('.yuyanqiehuan1').mouseleave(function() {
+    $('.xuanyy').hide()
+})
+
+$(window).scroll(function() {
+    $('.tabs-box').hide()
+    if ($(this).scrollTop() > 0) {
+        $('.head').attr("class", 'head1')
+        $('.sbox').mouseover(function() {
+            $('.head1').attr("class", 'head1')
+        })
+    } else {
+        $('.head1').attr("class", 'head')
+        $('.head').mouseover(function() {
+            $('.head').attr("class", 'head1')
+        })
+        $('.sbox').mouseover(function() {
+            $('.head1').attr("class", 'head')
+        })
+    }
+})
+
+$(window).scroll(function() {
+    if ($(this).scrollTop() > 769) {
+        $('.rightnav').show()
+    } else {
+        $('.rightnav').hide()
+    }
+})
+
+$(".rvan5").click(function() {
+    $("body,html").animate({ scrollTop: 0 }, 300)
+})
+$('.rvan5').mousemove(function() {
+    $('.rvan5').css('color', '#C8C8C8')
+})
+$('.rvan5').mouseout(function() {
+    $('.rvan5').css('color', 'black')
+})
+$('.rvan4').mousemove(function() {
+    $('.dianhua').show()
+    $('.lxbg').hide()
+})
+$('.rvan4').mouseout(function() {
+    $('.dianhua').hide()
+})
+$('.rvan3').mousemove(function() {
+    $('.douyin').show()
+    $('.lxbg').hide()
+})
+$('.rvan3').mouseout(function() {
+    $('.douyin').hide()
+    $('.lxbg').hide()
+})
+$('.rvan2').mousemove(function() {
+    $('.ckwxewm').show()
+    $('.lxbg').hide()
+})
+$('.rvan2').mouseout(function() {
+    $('.ckwxewm').hide()
+})
+$('.rvan1').mousemove(function() {
+    $('.lxbg').show()
+})
+$('.rvan1').mouseout(function() {
+    // $('.lxbg').hide()
+})
+$('.gbzx').click(function() {
+    $('.lxbg').hide()
+})
+
+$('.mnav').click(function() {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.mbjj').fadeIn();
+    } else {
+        $('.mbjj').fadeOut();
+    }
+})
+
+$(document).ready(function() {
+    $('.tabs-box img').wrap('<div class="timgs"></div>');
+})
+
+const counterUp = window.counterUp.default
+const callback = entries => {
+    entries.forEach(entry => {
+        const el = entry.target
+        if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+            counterUp(el, {
+                duration: 500,
+                delay: 10,
+            })
+            el.classList.add('is-visible')
+        } else {
+            el.classList.remove('is-visible')
+        }
+    })
+}
+const IO = new IntersectionObserver(callback, { threshold: 1 })
+const els = document.querySelectorAll('.counters')
+els.forEach((el) => { IO.observe(el) })
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>📊 管理后台</h2><p>欢迎, {{ username }}</p></div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item">📊 仪表盘</a>
+                <a href="/admin/banners" class="nav-item active">🖼️ 轮播管理</a>
+                <a href="/admin/articles" class="nav-item">📰 文章管理</a>
+                <a href="/admin/categories" class="nav-item">📁 分类管理</a>
+                <a href="/admin/members" class="nav-item">🏛️ 理事单位</a>
+                <a href="/admin/messages" class="nav-item">💬 留言管理</a>
+                <a href="/admin/settings" class="nav-item">⚙️ 系统设置</a>
+                <a href="/admin/page-settings" class="nav-item">📄 页面内容设置</a>
+                <a href="/admin/backup" class="nav-item">💾 数据备份</a>
+                <a href="#" class="nav-item" onclick="logout()">🚪 退出登录</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            
+            <table class="admin-table" id="bannerTable">
+                <thead><tr><th>ID</th><th>标题</th><th>副标题</th><th>图片</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+
+    <!-- Editor Modal -->
+    <div class="modal" id="editorModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeEditor()">&times;</span>
+            <h2 id="editorTitle">新建轮播</h2>
+            <form id="bannerForm">
+                <input type="hidden" id="editId" value="0">
+                <div class="form-group"><label>标题</label><input type="text" id="bTitle"></div>
+                <div class="form-group"><label>副标题</label><input type="text" id="bSubtitle"></div>
+                <div class="form-group"><label>图片</label><div class="upload-row"><input type="text" id="bImage" placeholder="/upload/..." required><button type="button" class="upload-btn" onclick="uploadImg('bImage')">📁 上传</button></div></div>
+                <div class="form-group"><label>链接URL</label><input type="text" id="bLink" placeholder="/contact 或 #" value="/contact"></div>
+                <div class="form-row">
+                    <div class="form-group"><label>排序</label><input type="number" id="bSort" value="0"></div>
+                    <div class="form-group"><label><input type="checkbox" id="bPublished" checked> 已发布</label></div>
+                </div>
+                <button type="submit" class="btn btn-primary">保存</button>
+                <button type="button" class="btn" onclick="closeEditor()">取消</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        async function logout() { await fetch('/api/auth/logout', {method:'POST'}); window.location.href='/admin/login'; }
+
+        async function loadBanners() {
+            const resp = await fetch('/api/banners');
+            const data = await resp.json();
+            const tbody = document.querySelector('#bannerTable tbody');
+            tbody.innerHTML = data.data.map(b => `<tr>
+                <td>${b.id}</td>
+                <td>${b.title || '-'}</td>
+                <td>${(b.subtitle||'').substring(0,30)}</td>
+                <td><img src="${b.image_url}" style="width:80px;height:40px;object-fit:cover;border-radius:4px;" onerror="this.style.display='none'"></td>
+                <td>${b.sort_order}</td>
+                <td>${b.is_published ? '✅' : '❌'}</td>
+                <td class="action-cell">
+                    <button class="btn-sm" onclick="editBanner(${b.id})">✏️</button>
+                    <button class="btn-sm btn-danger" onclick="deleteBanner(${b.id})">🗑️</button>
+                </td>
+            </tr>`).join('');
+        }
+
+        function showEditor() {
+            document.getElementById('editorTitle').textContent = '新建轮播';
+            document.getElementById('editId').value = 0;
+            ['bTitle','bSubtitle','bImage','bLink'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('bSort').value = 0;
+            document.getElementById('bPublished').checked = true;
+            document.getElementById('editorModal').style.display = 'flex';
+        }
+
+        function closeEditor() { document.getElementById('editorModal').style.display = 'none'; }
+
+        async function editBanner(id) {
+            const resp = await fetch('/api/banners');
+            const data = await resp.json();
+            const b = data.data.find(x => x.id === id);
+            if (!b) return;
+            document.getElementById('editorTitle').textContent = '编辑轮播';
+            document.getElementById('editId').value = b.id;
+            document.getElementById('bTitle').value = b.title || '';
+            document.getElementById('bSubtitle').value = b.subtitle || '';
+            document.getElementById('bImage').value = b.image_url || '';
+            document.getElementById('bLink').value = b.link_url || '';
+            document.getElementById('bSort').value = b.sort_order;
+            document.getElementById('bPublished').checked = b.is_published == 1;
+            document.getElementById('editorModal').style.display = 'flex';
+        }
+
+        async function deleteBanner(id) {
+            if (!confirm('确定删除此轮播？')) return;
+            const resp = await fetch(`/api/banners/${id}`, {method:'DELETE'});
+            const data = await resp.json();
+            alert(data.msg);
+            if (data.code === 0) loadBanners();
+        }
+
+        document.getElementById('bannerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editId').value;
+            const body = {
+                title: document.getElementById('bTitle').value,
+                subtitle: document.getElementById('bSubtitle').value,
+                image_url: document.getElementById('bImage').value,
+                link_url: document.getElementById('bLink').value,
+                sort_order: parseInt(document.getElementById('bSort').value),
+                is_published: document.getElementById('bPublished').checked ? 1 : 0,
+            };
+            if (!body.image_url) { alert('请填写图片URL'); return; }
+            const method = id === '0' ? 'POST' : 'PUT';
+            const url = id === '0' ? '/api/banners' : `/api/banners/${id}`;
+            const resp = await fetch(url, {method, headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+            const data = await resp.json();
+            alert(data.msg);
+            if (data.code === 0) { closeEditor(); loadBanners(); }
+        });
+
+        /* 通用上传 */
+        async function uploadImg(targetId) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async function() {
+                if (!input.files[0]) return;
+                const fd = new FormData();
+                fd.append('file', input.files[0]);
+                const resp = await fetch('/api/upload', { method: 'POST', body: fd });
+                const data = await resp.json();
+                if (data.code === 0 && data.data && data.data.url) {
+                    document.getElementById(targetId).value = data.data.url;
+                } else {
+                    alert('上传失败: ' + (data.msg || '未知错误'));
+                }
+            };
+            input.click();
+        }
+
+        loadBanners();
+    </script>
+</body>
+</html>

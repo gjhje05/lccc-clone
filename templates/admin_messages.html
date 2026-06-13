@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>📊 管理后台</h2><p>欢迎, {{ username }}</p></div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item">📊 仪表盘</a>
+                <a href="/admin/articles" class="nav-item">📰 文章管理</a>
+                <a href="/admin/categories" class="nav-item">📁 分类管理</a>
+                <a href="/admin/members" class="nav-item">🏛️ 理事单位</a>
+                <a href="/admin/messages" class="nav-item active">💬 留言管理</a>
+                <a href="/admin/settings" class="nav-item">⚙️ 系统设置</a>
+                <a href="/admin/page-settings" class="nav-item">📄 页面内容设置</a>
+                <a href="/admin/banners" class="nav-item">🖼️ 轮播管理</a>
+                <a href="/admin/backup" class="nav-item">💾 数据备份</a>
+                <a href="#" class="nav-item" onclick="logout()">🚪 退出登录</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            
+            <table class="admin-table" id="msgTable">
+                <thead><tr><th>ID</th><th>姓名</th><th>电话</th><th>邮箱</th><th>留言</th><th>状态</th><th>时间</th><th>操作</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+    <script>
+        async function logout() { await fetch('/api/auth/logout', {method:'POST'}); window.location.href='/admin/login'; }
+
+        async function loadMessages() {
+            const resp = await fetch('/api/messages');
+            const data = await resp.json();
+            if (data.code !== 0) { window.location.href='/admin/login'; return; }
+            const tbody = document.querySelector('#msgTable tbody');
+            tbody.innerHTML = data.data.map(m => `<tr class="${m.is_read ? '' : 'unread'}">
+                <td>${m.id}</td>
+                <td>${m.name}</td>
+                <td>${m.phone || '-'}</td>
+                <td>${m.email || '-'}</td>
+                <td>${(m.message||'').substring(0, 50)}${(m.message||'').length > 50 ? '...' : ''}</td>
+                <td>${m.is_read ? '✅ 已读' : '🆕 未读'}</td>
+                <td>${m.created_at}</td>
+                <td class="action-cell">
+                    ${m.is_read ? '' : `<button class="btn-sm" onclick="markRead(${m.id})">📖</button>`}
+                    <button class="btn-sm btn-danger" onclick="deleteMsg(${m.id})">🗑️</button>
+                </td>
+            </tr>`).join('');
+        }
+
+        async function markRead(id) {
+            await fetch(`/api/messages/${id}/read`, {method:'POST'});
+            loadMessages();
+        }
+
+        async function deleteMsg(id) {
+            if (!confirm('确定删除？')) return;
+            const resp = await fetch(`/api/messages/${id}`, {method:'DELETE'});
+            const data = await resp.json();
+            alert(data.msg);
+            if (data.code === 0) loadMessages();
+        }
+
+        loadMessages();
+    </script>
+</body>
+</html>

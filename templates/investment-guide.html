@@ -1,0 +1,449 @@
+﻿
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+{% include "_head.html" %}
+<body>
+<header>
+  {% include "_header.html" %}
+    {% include "_mobile_header.html" %}mbshow">
+                        <div class="ynfootshare fd-share bdshare_t bds_tools get-codes-bdshare bdsharebuttonbox fl sharebb clearfix bdshare-button-style0-16" id="bdshare" data-bd-bind="1739780252704">
+                            <div class="tnr1">
+                                <a target="_blank" href="https://service.weibo.com/share/share.php?url=http://www.chinachamber.co/Investment-Guide.html&title=投资指南—印度尼西亚中国商会&pic=http://www.chinachamber.co/images/logo1.png#_loginLayer_1652755753303"></a>
+                            </div>
+                            <div class="tnr2">
+                                <a data-cmd="qzone"></a>
+                            </div>
+                            <div class="tnr3">
+                                <a data-cmd="weixin"></a>
+                            </div>
+                            <script>
+                                function weiboshare() {
+
+                                    var weibourl = "";
+                                    window.location.href = weibourl;
+                                }
+                            </script>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ynfp3">
+            <div class="p">Copyright © 2025 印度尼西亚中国商会 保留所有权利 维护：<div class="mbshow"></div>印度尼西亚中国商会秘书处 <a href="https://www.365jw.cn/" target="_blank">网站建设</a>：<a href="https://www.365jw.cn/" target="_blank">龙媒网络</a></div>
+
+            <div class="ynfootshare fd-share bdshare_t bds_tools get-codes-bdshare bdsharebuttonbox fl sharebb clearfix bdshare-button-style0-16" id="bdshare" data-bd-bind="1739780252704">
+                <div class="tnr1">
+                    <a target="_blank" href="https://service.weibo.com/share/share.php?url=http://www.chinachamber.co/Investment-Guide.html&title=投资指南—印度尼西亚中国商会&pic=http://www.chinachamber.co/images/logo1.png#_loginLayer_1652755753303"></a>
+                </div>
+                <div class="tnr2">
+                    <a data-cmd="qzone"></a>
+                </div>
+                <div class="tnr3">
+                    <a data-cmd="weixin"></a>
+                </div>
+                <script>
+                    function weiboshare() {
+
+                        var weibourl = "";
+                        window.location.href = weibourl;
+                    }
+                </script>
+            </div>
+        </div>
+
+
+    </div>
+
+    
+    <!-- 手机foot -->
+    <div class="mfooter">
+        <ul>
+            <li><a>
+                关于我们</a></li>
+            <li><a>
+                商会动态</a></li>
+            <li><a>
+                商会成员</a></li>
+            <li><a>
+                </a></li>
+            <li><a>
+                </a></li>
+        </ul>
+        <p>
+            Copyright © 2023 TCL中环新能源科技股份有限公司版权所有
+            <br>
+            <a>津ICP备05006862号</a>
+            <br>
+            <a class="loginin">登录</a></p>
+  
+          </div>
+       
+           <script>
+
+           $(function() {
+               if($('.fixfooter li').length == 2) {
+                   $('.fixfooter').addClass('fix-2')
+                   $('.mfooter').addClass('fix-2p')
+               } 
+               if($('.fixfooter li').length == 3) {
+                   $('.fixfooter').addClass('fix-3')
+                    $('.mfooter').addClass('fix-3p')
+               } 
+               if($('.fixfooter li').length == 4) {
+                   $('.fixfooter').addClass('fix-4')
+                    $('.mfooter').addClass('fix-4p')
+               } 
+           })
+                
+
+           </script>
+    <!--footer-->
+    <script>
+        window._bd_share_config = { "common": { "bdSnsKey": { "tsina": "" }, "bdText": "", "bdMini": "2", "bdMiniList": ["qzone", "tsina", "weixin"], "bdPic": "", "bdStyle": "0", "bdSize": "16" }, "share": {} }; with (document) 0[(getElementsByTagName('head')[0] || body).appendChild(createElement('script')).src = '/static/api/js/share.js?v=89860593.js?cdnversion=' + ~(-new Date() / 36e5)];</script>
+    <script>
+
+    
+           var flag1=false
+
+   $('.search11').click(function(){
+     $(this).toggleClass('cur');
+      if ($(this).hasClass('cur')) {
+        $('.search11').attr('src', '/static/picture/delte.png')
+            $('.inputs').fadeIn();
+   
+    } else {
+       $('.inputs').fadeOut();
+     $('.search11').attr('src', '/static/picture/search (1).png')
+ 
+    }
+ 
+        })
+           
+$('.caidan').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.droplist').fadeIn();
+ $('.caidan').attr('src', '/static/picture/delte.png')
+   
+    } else {
+        $('.droplist').fadeOut();
+     $('.caidan').attr('src', '/static/picture/muen.png')
+ 
+    }
+});
+$('.droplist').on('click', 'li>a', function (e) {
+    var li = $(this).parent('li');
+
+    if (li.find('ul').length > 0) {
+        li.siblings().find('ul').hide();
+        li.siblings().children('a').removeClass('current');
+        $(this).toggleClass('current');
+        li.find('ul').stop(true, true).slideToggle();
+        e.preventDefault();
+    }
+})
+
+        var tids;
+        var flag = false;
+
+$('.headtab>li').hover(function() {
+     clearTimeout(tids)
+    tids = setTimeout(()=>{
+           $(this).find('.tabs-box').stop().slideDown()
+    },100)
+},function() {
+    clearTimeout(tids)
+    $('.tabs-box').hide()
+})
+
+        var wind = $(window).width()
+
+        if(wind>750) {
+            $('.headsuper .rig .imgbox').hover(function () {
+                $(this).find('.xlsbox').stop().fadeIn(500)
+            }, function () {
+                $(this).find('.xlsbox').stop().hide()
+            })
+        } else {
+            $('.headsuper .rig .imgbox').click(function() {
+                $(this).find('.xlsbox').stop().toggle()
+            })
+        }
+
+
+        $('.ynfp1 .imgbox').hover(function () {
+            $(this).find('.xlsbox').stop().fadeIn(500)
+        }, function () {
+            $(this).find('.xlsbox').stop().hide()
+        })
+
+
+        if(wind>750) {
+            $('.toLinks').hover(function () {
+                $(this).find('.linksSelect').stop().slideDown()
+                $('.linksxzk').addClass('on')
+            }, function () {
+                $(this).find('.linksSelect').stop().hide()
+                $('.linksxzk').removeClass('on')
+            })
+        } else {
+            $('.toLinks').click(function() {
+                $(this).find('.linksSelect').stop().toggle()
+                $('.linksxzk').toggleClass('on')
+            })
+        }
+
+
+
+
+$('.sbox').mouseover(function(){
+  
+    $('.tabs-box').hide()
+
+})
+$('.searchicon').click(function () {
+    flag = !flag
+    console.log(flag);
+    if (flag) {
+          $('.searchicons').attr('src', '/static/picture/del.png')
+        $('.searchicon').attr('src', '/static/picture/del.png')
+        $('.headtab').hide()
+        $('.headtab1').show()
+
+
+    } else {
+         $('.searchicons').attr('src', '/images/search(1).png')
+        $('.searchicon').attr('src', '/images/search(2).png')
+        $('.headtab1').hide()
+        $('.headtab').show()
+
+
+    }
+
+})
+       $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+        
+        })
+
+$('.gzherm1').mouseenter(function () {
+   
+    $('.gzhkunag1').fadeIn("slow")
+})
+$('.gzherm1').mouseleave(function () {
+
+    $('.gzhkunag1').hide()
+})
+$('.yuyanqiehuan1').mouseenter(function () {
+    
+    $('.xuanyy').fadeIn("slow")
+})
+$('.yuyanqiehuan1').mouseleave(function () {
+   
+    $('.xuanyy').hide()
+})
+$(window).scroll(function () {
+    $('.tabs-box').hide()
+    if ($(this).scrollTop() > 0) {
+        $('.head').attr("class",'head1')
+        $('.sbox').mouseover(function () {
+        $('.head').attr("class",'head1')
+        })
+
+    } else {
+        $('.head1').attr("class",'head')
+    
+        $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+           
+
+        })
+
+    }
+})
+
+
+   $(window).scroll(function () {
+        if ($(this).scrollTop() > 769) {
+
+
+            $('.rightnav').show()
+
+        } else {
+            $('.rightnav').hide()
+
+        }
+    })
+
+  $(".rvan5").click(function () {
+        $("body,html").animate({
+            scrollTop: 0
+        }, 300)
+    });
+    $('.rvan5').mousemove(function () {
+        
+$('.rvan5').css('color', '#C8C8C8')
+    })
+
+    $('.rvan5').mouseout(function () {
+        
+        $('.rvan5').css('color', 'black')
+    })
+    $('.rvan4').mousemove(function () {
+        
+        $('.dianhua').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan4').mouseout(function () {
+        
+        $('.dianhua').hide()
+    })
+    $('.rvan3').mousemove(function () {
+        
+        $('.douyin').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan3').mouseout(function () {
+        
+        $('.douyin').hide()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mousemove(function () {
+        
+        $('.ckwxewm').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mouseout(function () {
+        
+        $('.ckwxewm').hide()
+
+    })
+
+    $('.rvan1').mousemove(function () {
+        
+
+        $('.lxbg').show()
+    })
+    $('.rvan1').mouseout(function () {
+        
+        // $('.lxbg').hide()
+    })
+    $('.gbzx').click(function () {
+        $('.lxbg').hide()
+    })
+
+// pcfoot
+
+$('.mnav').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.mbjj').fadeIn();
+
+    } else {
+        $('.mbjj').fadeOut();
+    }
+});
+    $(document).ready(function(){
+  $('.tabs-box img').wrap('<div class="timgs"></div>');
+});
+ $('.ckmim img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#iptpwd').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#iptpwd').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.ckmim1 img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#ipt_pwd2').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#ipt_pwd2').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.closecard').click(function () {
+            $('.loginbox').hide()
+        })
+        $('.loginin').click(function () {
+            $('.loginbox').show()
+            $('.logincard').show()
+            $('.registercard').hide()
+        })
+        $('.registerin').click(function () {
+            $('.logincard').hide()
+            $('.registercard').show()
+        })
+        $('.waytologin').click(function () {
+            $(this).toggleClass('logbyyzm');
+            if ($(this).hasClass('logbyyzm')) {
+                $(this).html('我要用密码登录')
+               // $('.loiway input').attr("placeholder", "短信验证码")
+               $('.getyzm').attr("style", "display:block;")
+
+               $('#ipt_code').show()
+               $('#iptpwd').hide()
+                $('.ckmim').hide()
+               $('.loginwa1').hide()
+               $('.loginwa2').show()
+            } else {
+                $(this).html('我要用验证码登录')
+                //$('.loiway input').attr("placeholder", "密码")
+                $('.getyzm').hide()
+                $('.ckmim').show()
+                 $('#ipt_code').hide()
+               $('#iptpwd').show()
+
+               $('.loginwa1').show()
+               $('.loginwa2').hide()
+            }
+        })
+
+        const counterUp = window.counterUp.default
+        const callback = entries => {
+            entries.forEach(entry => {
+                const el = entry.target
+                if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+                    counterUp(el, {
+                        duration: 500,
+                        delay: 10,
+                    })
+                    el.classList.add('is-visible')
+                } else {
+                    el.classList.remove('is-visible')
+                }
+            })
+        }
+        const IO = new IntersectionObserver(callback, {
+            threshold: 1
+        })
+        const els = document.querySelectorAll('.counters')
+        els.forEach((el) => { IO.observe(el) })
+
+    </script>
+
+    <script src="/static/js/new.js"></script>
+    
+    
+
+{% include "_footer.html" %}
+</body>
+</html>

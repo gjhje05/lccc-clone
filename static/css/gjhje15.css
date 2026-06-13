@@ -1,0 +1,59 @@
+
+        
+        .slider {
+            width: 100%;
+            max-width: 750px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .slides {
+            display: flex;
+            width: 400%;
+            animation: slide 16s infinite;
+        }
+        
+        .slide {
+            width: 25%;
+            height: 1100px;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+
+        
+        @media (max-width: 768px) {
+            .slide {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slide {
+                height: 200px;
+            }
+        }
+        .gjhjeimg{
+            padding-right: 50px;
+            float: left;
+        }
+
+        .gjhjep{
+            float: left;
+        }
+
+        P{
+        text-indent: 2em;
+        }
+        .bdsharebuttonbox { 
+            width: 100%; 
+            height: 2px; 
+            border-top:solid lab(68.31% 2.52 0.89) 1px ;
+        }

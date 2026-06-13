@@ -1,0 +1,1173 @@
+﻿
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+{% include "_head.html" %}
+<body>
+    
+<div id="fullscreen" style="display: none;">
+        <div class="mmclose"></div>
+        <img id="fullscreen-image" src="" alt="Fullscreen Image">
+    </div>
+
+    <script>
+        var wind = $(window).width()
+        $(document).ready(function () {
+            if (wind <= 750) {
+                $('.fdimg').click(function () {
+                    $('#fullscreen').show();
+                    $('#fullscreen-image').attr('src', $(this).attr('src'));
+                });
+
+                $('#fullscreen').click(function () {
+                    $(this).hide();
+                });
+            }
+
+            var morejt = `
+        <svg width="17" height="15" viewBox="0 0 17 15" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16.7071 8.20711C17.0976 7.81658 17.0976 7.18342 16.7071 6.79289L10.3431 0.428932C9.95262 0.0384078 9.31946 0.0384078 8.92893 0.428932C8.53841 0.819457 8.53841 1.45262 8.92893 1.84315L14.5858 7.5L8.92893 13.1569C8.53841 13.5474 8.53841 14.1805 8.92893 14.5711C9.31946 14.9616 9.95262 14.9616 10.3431 14.5711L16.7071 8.20711ZM0 8.5H16V6.5H0V8.5Z" />
+                    </svg>
+        `
+
+        $('.yn-more .i').append(morejt)
+        });
+    </script>
+
+    <!-- pc头部 -->
+    {% include "_header.html" %}
+{% include "_mobile_header.html" %}
+    
+
+    <div class="sbox" mid="3" strid="14" showtype="83">
+        <div class="mnav1">
+           <div class="mnav">
+                <span>
+                 商会成员
+                   </span>
+                   <ul class="mbjj">
+                    <li class="active"><div class="arrow-right"></div><a class="current" href="" target="_self">会长</a></li>
+                     <!--<li class=""><div class="arrow-right"></div><a class="" href="/inside/3/308/309.html" target="_self">领导班子</a></li>-->
+                     <li class=""><div class="arrow-right"></div><a class="" href="/council_member" target="_self">理事单位</a></li>
+                    </ul>
+                   <div class="mnavicon">
+
+                   </div>
+                <!-- <img  src="/images/xaijiantou.png" alt=""> -->
+            </div>
+        </div>
+      
+        <div class="msban dytoptu">
+        <div id="ContentPlaceHolder1_pnl_banner">
+	
+            <img class="isdisimg" src="{{ settings.get('chairman_banner', '/static/image/newsBg.jpg') }}">
+            <video class="isdisvideo" src="" loop="loop" muted="muted" preload="auto" autoplay="" playsinline="" -webkit-playsinline="" class="myVid3" controlslist="nodownload" style="width: 100%;"></video>
+
+            <div class="ttxxtt">
+                <div class='text2 wow fadeInUp' data-wow-duration='0.4s' data-wow-delay='0.4s'>{{ settings.get('chairman_title', '商会成员') }}</div><div class='text22 wow fadeInUp' data-wow-duration='0.6s' data-wow-delay='0.6s'>{{ settings.get('chairman_subtitle', '商会现有有效会员200多家，理事单位有23家') }}</div>
+            </div>
+             
+            <div class="shinav">
+                <a class="li current" href="" target="_self">会长</a> 
+                <!--<a class="li " href="/inside/3/308/309.html" target="_self">领导班子</a>-->
+                <a class="li " href="/council_member" target="_self">理事单位</a>
+            </div>
+            <a class="tiaodong"></a>
+              
+</div>
+               
+        </div>
+        
+
+        <script>
+            var isdyws = new Swiper('.isdyws',{
+                autoplay: true,
+                loop:true,
+                pagination: {
+                el: '.swiper-pagination',
+                clickable:true,
+                },
+                navigation: {
+                  nextEl: '.swiper-button-next',
+                  prevEl: '.swiper-button-prev',
+                },
+            })
+
+            $('.msban .next').click(function() {
+                $('html, body').animate({
+                    scrollTop: $(window).height() - $("#header11").height() + 5
+                }, 600); // 600 毫秒的动画时间
+            });
+        </script>
+
+
+        <div class="toOther">
+            <div class="left">
+                <div class="presentPage">
+                    商会成员
+                </div>
+                <a href="/">首页</a><span class="spans">·</span><a href="">
+                    商会成员</a>
+            </div>
+            <!-- 锚记导航 -->
+            <div class="right">
+              <a class="li current" href="" target="_self">会长</a> 
+              <!--<a class="li " href="/inside/3/308/309.html" target="_self">领导班子</a>-->
+              <a class="li " href="/council_member" target="_self">理事单位</a>
+            </div>
+        </div>
+
+
+        
+        <div id="ContentPlaceHolder1_pnl_tmenu">
+	
+            <span id="ContentPlaceHolder1_lab_tmenu"></span>
+            <div class="me3" style="position: relative;">
+                
+                <div class="mu3b"></div>
+                
+            </div>
+        
+</div>
+
+        <script>
+            
+            if($('.me3 ul').length>0) {
+                $('.htit').show()
+                $('.sbox').addClass('sbox3')
+            }else {
+                $('.me3').hide()
+            }
+
+           
+
+            let totalWidth = 0;
+            $($('.sTh .container ul')).children().each(function() {
+                totalWidth += $(this).outerWidth(true); 
+            });
+            if(totalWidth<= $('.sTh .container').width()) {
+                $('.mu3b').addClass('noscroll')
+            }
+
+        </script>
+
+          
+        
+            
+        
+        
+        
+        <div id="ContentPlaceHolder1_pnl_common">
+            <div class="companyjj">
+                <div id="ContentPlaceHolder1_pnl_common2">
+                    <div id="ContentPlaceHolder1_pnl_tplb2">
+                        <div class="tpLb">
+                        <div class="memberList">
+                            <div class="ul">
+                                            <a class="li wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.4s">
+                                                <div class="imgbox pcshow">
+                                                    <img src="/static/picture/1.png" alt="">
+                                                </div>
+                                
+                                                <div class="txtbox">
+                                                    <div class="h1">商会会长</div>
+                                                    <div class="h2">第一届 2025.12：XXX</div>
+                                                    <div class="h3"> </div>
+                                                    <div class="imgbox mbshow">
+                                                        <img src="/static/picture/71882503110939509752.png" alt="">
+                                                    </div>
+                                                    <div class="p"><p>
+
+会长致辞：尊敬的各位会员、各位乡贤，关心和支持老挝重庆商会发展的各界朋友们：
+<br>  大家好！
+<br>  欢迎访问老挝重庆商会官方网站！我谨代表商会全体同仁，向长期以来关心、支持我们的各界人士致以诚挚的问候和衷心的感谢！
+<br>  老挝重庆商会自成立以来，始终秉持“凝聚乡情、服务会员、联通两地、合作共赢”的宗旨，致力于搭建一个开放、务实、互助的平台。我们扎根老挝，心系家乡，在促进中老经贸合作、深化民间友好交往、服务在老乡贤事业发展等方面，持续贡献着自己的力量。
+<br>  当前，中老关系进入历史最好时期，共建“一带一路”倡议与老挝“变陆锁国为陆联国”战略深度对接，中老铁路等重大合作项目带来前所未有的发展机遇。这为在老挝奋斗的重庆籍企业和各界人士提供了广阔舞台，也对商会工作提出了更高要求。面向未来，我们将着力推动以下工作：
+<br>一、强化桥梁纽带作用。 积极对接两国政府、企业及社会各界资源，及时传递政策信息，反映会员合理诉求，维护会员合法权益，为推动重庆与老挝在经贸、文化、科技等领域的务实合作穿针引线、铺路搭桥。
+<br>二、深化会员服务内涵。 拓展服务领域，提升服务实效。从商务对接、法律咨询到风险预警、困难协调，我们将努力为会员企业排忧解难，助力大家在老挝稳健经营、发展壮大。同时，将组织形式多样的联谊交流活动，让商会真正成为在老乡贤的温暖家园。
+<br>三、树立良好社会形象。 引导会员企业诚信守法、合规经营，积极履行社会责任，参与公益事业，主动融入当地社会，传播中华优秀文化，展现新时代渝商形象，做中老友好的坚定推动者和实践者。
+<br>四、促进信息资源整合。 充分发挥平台优势，促进会员间信息互通、经验分享、优势互补与项目合作，实现抱团发展、合作共赢。
+<br>本网站是商会对外展示的窗口，也是与各位朋友沟通的桥梁。我们期待通过这个平台，能让大家更便捷地了解商会动态，更顺畅地获取商机信息，更紧密地联结彼此情谊。我们也热忱欢迎更多有志之士加入我们，共同书写精彩篇章。
+<br>征程万里风正劲，重任千钧再出发。让我们携手并肩，把握时代机遇，共同为促进中老友好关系发展，为各位同仁的事业进步，为重庆与老挝的美好明天而努力奋斗！
+祝愿各位身体健康、事业兴旺、阖家幸福！
+<br>老挝重庆商会会长
+<br>  XXX 谨致
+<br>2025.12.18</p></div>
+                                                </div>
+                                            </a>
+
+                                
+                                    
+
+                                            <!--<a class="li wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.4s">
+                                                <div class="imgbox pcshow">
+                                                    <img src="/static/picture/83832503111502231331.jpg" alt="">
+                                                </div>
+                                
+                                                <div class="txtbox">
+                                                    <div class="h1">历届商会主席</div>
+                                                    <div class="h2">第七届、第八届2020.1-2024.12&#160; 张朝阳</div>
+                                                    <div class="h3">中国银行雅加达分行行长</div>
+                                                    <div class="imgbox mbshow">
+                                                        <img src="/static/picture/83832503111502231331.jpg" alt="">
+                                                    </div>
+                                                    <div class="p"><p>张朝阳行长有30年的银行工作经验。1990年从郑州大学毕业后进入中国银行工作。2001年6月获中国人民大学经济学硕士学位。2018年被任命为中银香港雅加达分行行长至今。在赴印尼之前，自2009年起,担任中国银行(香港)有限公司经济与战略规划部总经理。2018年担任印尼中国商会名誉主席。2019年印尼权威金融杂志《INFOBANK》综合考核显示，雅加达分行在印尼全部114家银行中排名第五、评级优秀，列印尼外资银行分行第一；印尼商业权威媒体Bisnis Indonesia颁发雅加达分行年度“最佳外资银行”称号。未来中国银行将积极为国内外客户提供综合金融服务.积极支持“一带一路”建设，促进中印尼友好往来,坚持履行社会责任，树立中资企业良好形象。</p></div>
+                                                </div>
+                                            </a>
+
+                                
+                                    
+
+                                            <a class="li wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.4s">
+                                                <div class="imgbox pcshow">
+                                                    <img src="/static/picture/93462503111502336127.jpg" alt="">
+                                                </div>
+                                
+                                                <div class="txtbox">
+                                                    <div class="h1">历届商会主席</div>
+                                                    <div class="h2">第六届2018.1-2019.12&#160;&#160;宫本才</div>
+                                                    <div class="h3">中油国际（印尼）公司总经理</div>
+                                                    <div class="imgbox mbshow">
+                                                        <img src="/static/picture/93462503111502336127.jpg" alt="">
+                                                    </div>
+                                                    <div class="p"><p>宫本才总经理毕业于西南石油大学，1990年起在塔里木石油勘探开发指挥部任职，2000年调动到中油国际（苏丹）公司，后陆续在中石油办公厅、中美石油开发公司洛杉矶办事处、中石油拉美公司任职，期间在华盛顿大学工商管理专业学习（Washington University)，2016年1月调动到中油国际（印尼）公司任总经理。</p></div>
+                                                </div>
+                                            </a>
+
+                                
+                                    
+
+                                            <a class="li wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.4s">
+                                                <div class="imgbox pcshow">
+                                                    <img src="/static/picture/90822503111502424440.jpg" alt="">
+                                                </div>
+                                
+                                                <div class="txtbox">
+                                                    <div class="h1">历届商会主席</div>
+                                                    <div class="h2">第五届2015.11-2017.6&#160; 张敏</div>
+                                                    <div class="h3">中国银行雅加达分行行长</div>
+                                                    <div class="imgbox mbshow">
+                                                        <img src="/static/picture/90822503111502424440.jpg" alt="">
+                                                    </div>
+                                                    <div class="p"><p>张敏行长1988年从武汉大学国际金融专业毕业后即加入中国银行，至今已近28个年头，先后在中国银行云南省分行多个职位工作并取得优异成绩，2011年出任中行（印尼）行长。张敏行长在努力工作的同时也十分注重专业知识提升， 先后攻读并取得了厦门大学金融学硕士学位和云南大学经济学博士学位，并受聘于云南大学、云南财经大学，任跨国银行专业硕士校外指导老师。</p><p>张敏行长在印尼期间，曾担任印尼中国商会常务副主席。应邀出席2014年（第五届）中国对外贸易500强企业论坛暨投融资项目洽谈会，并在会议上作了《海上丝绸之路与海洋强国：新的投资机遇》主题发言。</p></div>
+                                                </div>
+                                            </a>-->
+
+                                
+                            </div>
+                        </div>
+                        </div>
+                    
+	</div>
+                      
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <div id="ContentPlaceHolder1_pnl_fy">
+		
+                        <div id="ContentPlaceHolder1_div_fy" class="fy wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.5s">
+                            <div class="fy-con">
+                                
+		<!-- AspNetPager 7.3.2  Copyright:2003-2010 Webdiyer (www.webdiyer.com) -->
+		<!--记录总数只有一页，AspNetPager已自动隐藏，若需在只有一页数据时显示AspNetPager，请将AlwaysShow属性值设为true！-->
+		<!-- AspNetPager 7.3.2  Copyright:2003-2010 Webdiyer (www.webdiyer.com) -->
+
+		
+                            </div>
+                        </div>
+                    
+	</div>
+                </div>
+            </div>
+        
+</div>
+        
+        
+        
+        
+        
+        
+          
+        
+
+               
+        
+
+           
+        
+
+             
+        
+        
+        
+        
+        
+        
+              
+        
+
+            
+                    
+                    
+                    
+                    
+        <script type="text/javascript">
+        
+          function ChangeDiv(divId, zDivCount) {
+            for (i = 1; i <= zDivCount; i++) {
+                document.getElementById("a_" + i).style.display = "none";
+                $("#b_" + i).removeClass("current");
+            }
+            document.getElementById("a_" + divId).style.display = "block";
+            $("#b_" + divId).addClass("current");
+        }
+    var mid = "3"
+            var strid = "14";
+            var showType = "83"
+            var typeName = "会长"
+            var wind = $(window).width()
+            var sp = ""
+            var isdimg = "/App/images/15422503141614462945.jpg"
+
+           
+
+            $(function() {
+                
+            var mid = "3"
+            var strid = "14";
+            var showType = "83"
+            var typeName = "会长"
+            var sp = ""
+            var wind = $(window).width()
+            if(mid==7&&strid==26){
+                
+            }
+            if(mid==7&&strid==29){
+                $('.baseTitle').hide()
+            }
+          
+            if (mid != null && mid != "") {
+                document.getElementById('menu' + mid).className = "current";
+            }
+
+         
+            
+
+            })
+
+            
+
+
+            console.log(mid,"mid");
+            console.log(strid,"strid");
+            console.log(showType,"showType",typeName);
+            console.log(1111);
+            console.log("视频",sp)
+
+
+         if(mid==31){
+            
+         }
+            
+
+            if(showType == 77) {
+                $('.arrow-right1').attr('style','display:block;')
+            }else {
+                $('.arrow-right1').attr('style','display:none;')
+            }
+
+            if(showType == 71) {
+                $('.baseTitle').hide()
+            }
+            if(showType == 63) {
+                $('.companyjj').css('background','#F5F7F9')
+            }
+            if(showType == 778) {
+                $('.companyjj').removeClass('companyjj')
+                $(".baseTitle").hide()
+            }
+            if(wind > 750 ) {
+                console.log("ppcc")
+                
+                if(showType == 82 || showType == 844 || showType == 53|| showType == 84) {
+                    $('.baseTitle').hide()
+                }
+            }else {
+                
+                if(showType == 82 || showType == 844 || showType == 53|| showType == 84) {
+                    $('.baseTitle').show()
+                }
+
+                if(showType == 1) {
+                    $('.pcdy').show()
+                }
+                if(showType == 21) {
+                $('.baseTitle').hide()
+                $('.companyjj').css({"padding-top":"0"})
+            }
+            }
+
+            
+
+            if(showType == 65 || showType == 66|| showType == 667) {
+                $('.companyjj').hide()
+            }
+
+            if(showType == 75) {
+                $('.thelist').attr('class','ImgList2 clearfix list thelist')
+            }
+
+            if(showType == 76) {
+                $('.thelist').attr('class','logoList clearfix list thelist')
+            }
+            
+            if(showType == 77) {
+                $('.thelist').attr('class','clearfix list thelist')
+                $('.lb-4').addClass('hjlist')
+            }
+
+            if(showType == 556) {
+                $('.msban').addClass('lx5bannertext')
+            }
+
+            if(showType == 1) {
+                $('.companyjj').addClass('pageNormal')
+            }
+            if(showType == 778) {
+                $('.sTh').hide()
+                $("#ContentPlaceHolder1_pnl_fy").hide()
+            }
+            
+
+            if (mid != null && mid != "") {
+                document.getElementById('menu' + mid).className = "current";
+            }
+
+           console.log("三级菜单长度",$(".sTh ul li").size())
+           if($(".sTh ul li").size()>0) {
+               
+               $('.baseTitle').hide()
+                $('.companyjj').css({"padding-top":"0"})
+           }else {
+               
+               if(wind > 750) {
+                
+               }
+           }
+
+            
+           if(sp != '') {
+               $('.isdisvideo').css('display','block')
+               console.log('显示视频')
+           }else {
+               $('.isdisvideo').css('display','none')
+               console.log('隐藏视频')
+           }
+
+            if($('.fy-con').children().length <= 0) {
+                $('.fy').css('margin','0')
+          }
+
+          var teams = new Swiper('.teams', {
+            slidesPerView: 4,
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-teams',
+                clickable: true,
+            },
+            breakpoints: {
+                320: {
+                    slidesPerView: 2,
+                    spaceBetween:20,
+                },
+                751: {
+                    slidesPerView: 4,
+                }
+            }
+        })
+
+
+        var hzs = new Swiper(".hzs", {
+            loop: true,
+            slidesPerView: 5,
+            autoplay: true,
+            spaceBetween: 25,
+            // slidesPerGroup: 5,
+            pagination: {
+                el: '.swiper-pagination-hzs',
+                clickable: true,
+            },
+        });
+
+        var mbhzs = new Swiper(".mbhzs", {
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-mbhz',
+                clickable: true,
+            },
+        });
+
+
+        var honors = new Swiper('.honors', {
+            loop: true,
+            slidesPerView: 4,
+            spaceBetween: 30,
+            autoplay: true,
+
+            pagination: {
+                el: '.swiper-pagination-honors',
+                clickable: true,
+            },
+        })
+
+        var mbhonors = new Swiper(".mbhonors", {
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-mbhonors',
+                clickable: true,
+            },
+        });
+
+        var swiper = new Swiper(".dsjcen .myyratswiper", {
+            autoplay:true,
+        breakpoints: {
+ 320:{
+  slidesPerView: 1,
+      spaceBetween: 10,
+ },
+    750:{
+        spaceBetween: 10,
+    slidesPerView: 4,
+ }
+  },
+        spaceBetween: 30,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+
+        if($('.content').find('dy2').length>0 || $('.content1').find('dy2').length>0) {
+            $('.content').css({
+                'margin':'0',
+                'padding':'0',
+            })
+            $('.content1').css({
+                'margin':'0',
+                'padding':'0',
+            })
+        }
+
+          
+           
+        </script>
+        <script type="text/javascript">
+            $(function () {
+
+// $('.mbjj li:first a').before('<div class="arrow-right"></div>')
+// $('.mbjj li:first a').css('padding-left','.25rem')
+
+var mid = "3"
+            var strid = "14";
+
+            if(mid==31&&strid==35){
+                
+            }
+            if(mid==3){
+            $('#ContentPlaceHolder1_pnl_tmenu').show()
+         }
+                var var_mid = "/App/images/15422503141614462945.jpg";
+                if (var_mid != "/App/images/default.png") {
+                    $("#img_banner").attr("src", var_mid);
+                } else {
+                    $("#img_banner").attr("src", "/images/nybanner2.jpg");
+                }
+
+                if(mid==7 && strid==29){
+                    $('.gotoass ').css('display','flex')                }
+
+// console.log(var_mid,'var_mid');
+                $('.header').css('position', 'absolute');
+
+                //获取滚动条高度
+                $(window).scroll(function () {
+                    var wintop = $(window).scrollTop();
+                    if (wintop > 115) {
+                        $('.tTh').css({
+                            'width': '100%',
+                            'background': '#fff',
+                            'z-index': '999',
+                            'position': 'fixed',
+                            'top': '0',
+                            'left': '0'
+                        });
+                    } else {
+                        $('.tTh').css({
+                            'width': '100%',
+                            'background': '#fff',
+                            'position': 'inherit',
+                            'top': 'inherit',
+                            'left': 'inherit'
+                        });
+                    }
+                });
+
+                
+
+            });
+        </script>
+        
+
+
+        <script type="text/javascript">
+            wow = new WOW({
+                boxClass: 'wow',
+                animateClass: 'animated',
+                offset: 0
+            })
+            wow.init();
+        </script>
+
+
+<script>
+    var navbarContainer = document.querySelector('.sTh');
+   var arrowLeft = document.querySelector('.arrow-left');
+   var arrowRight = document.querySelector('.arrow-right1');
+   var navbarWrapper = document.querySelector('.container');
+   var navbar = document.querySelector('.sTh .container ul');
+   var navItems = document.querySelectorAll('.sTh .container ul li');
+   arrowLeft.addEventListener('click', function () {
+navbarWrapper.scrollBy({
+   left: -100,
+   behavior: 'smooth'
+});
+});
+
+arrowRight.addEventListener('click', function () {
+navbarWrapper.scrollBy({
+   left: 100,
+   behavior: 'smooth'
+});
+});
+
+navbarWrapper ? navbarWrapper.addEventListener('scroll', handleScroll) : '';
+window.addEventListener('resize', handleScroll);
+
+function handleScroll() {
+const scrollLeft = navbarWrapper.scrollLeft;
+const scrollWidth = navbarWrapper.scrollWidth;
+const clientWidth = navbarWrapper.clientWidth;
+
+if (scrollLeft === 0) {
+   arrowLeft.classList.add('hidden');
+} else {
+   arrowLeft.classList.remove('hidden');
+}
+
+if (scrollLeft + clientWidth >= scrollWidth-30) {
+   arrowRight.classList.add('hidden');
+} else {
+   arrowRight.classList.remove('hidden');
+}
+}
+
+handleScroll();
+
+navItems.forEach(function (item) {
+item.addEventListener('click', function (e) {
+   e.preventDefault();
+
+   // 计算当前项相对于导航栏左侧的距离
+   var currentItemOffsetLeft = item.offsetLeft - navbar.offsetLeft;
+   var currentItemMiddlePosition = currentItemOffsetLeft + item.offsetWidth / 2;
+
+   navbarWrapper.scroll({
+       left: currentItemMiddlePosition - navbarWrapper.offsetWidth / 2,
+       behavior: 'smooth'
+   });
+});
+});
+
+
+$('.sTh ul li a').click(function(){
+    console.log($(this).attr('href'));
+
+    window.location.href = $(this).attr('href')
+})
+
+
+
+</script>
+
+   <script src="/static/js/jweixin-1.6.0.js"></script>
+    <script>
+        wx.config({
+            debug: false,
+            appId: '',
+            timestamp: '',
+            nonceStr: '',
+            signature: '',
+            jsApiList: [
+           'updateAppMessageShareData', 'updateTimelineShareData'
+            ]
+        });
+        wx.ready(function () {
+
+            wx.updateAppMessageShareData({
+                title: '会长' - '网站',
+                desc: "网站",
+                link: 'http://yinni1.lmyingxiao.cn/Chairman.html',
+                imgUrl: 'http://yinni1.lmyingxiao.cn/App/images/15542401230927587524.png',
+                success: function () {
+                    // 设置成功
+                }
+            })
+            wx.updateTimelineShareData({
+                title: '会长' - '网站',
+                link: 'http://yinni1.lmyingxiao.cn/Chairman.html',
+                imgUrl: 'http://yinni1.lmyingxiao.cn/App/images/15542401230927587524.png',
+                success: function () {
+                    // 设置成功
+                }
+            })
+        });
+      
+    </script>
+
+     <style type="text/css">
+                #bannermap
+                {
+                    top: 0;
+                     width: 19.03rem;
+                    height: 100vh;
+                    filter: brightness(0.5);
+                     overflow:hidden;
+                     left: 0;
+                }
+                #bannermap img{
+                    max-height: none;
+                    animation:none;
+                    width: auto;
+                    max-width: none;
+                }
+            </style>
+
+    </div>
+
+
+      
+    
+    <div id="pnl_xuanfu">  </div>
+
+
+    
+    <!-- 手机foot -->
+    <div class="mfooter">
+        <ul>
+            <li><a>
+                关于我们</a></li>
+            <li><a>
+                商会动态</a></li>
+            <li><a>
+                商会成员</a></li>
+            <li><a>
+                </a></li>
+            <li><a>
+                </a></li>
+        </ul>
+        <p>
+            Copyright © 2023 TCL中环新能源科技股份有限公司版权所有
+            <br>
+            <a>津ICP备05006862号</a>
+            <br>
+            <a class="loginin">登录</a></p>
+  
+          </div>
+       
+           <script>
+
+           $(function() {
+               if($('.fixfooter li').length == 2) {
+                   $('.fixfooter').addClass('fix-2')
+                   $('.mfooter').addClass('fix-2p')
+               } 
+               if($('.fixfooter li').length == 3) {
+                   $('.fixfooter').addClass('fix-3')
+                    $('.mfooter').addClass('fix-3p')
+               } 
+               if($('.fixfooter li').length == 4) {
+                   $('.fixfooter').addClass('fix-4')
+                    $('.mfooter').addClass('fix-4p')
+               } 
+           })
+                
+
+           </script>
+    <!--footer-->
+    <script>
+        window._bd_share_config = { "common": { "bdSnsKey": { "tsina": "" }, "bdText": "", "bdMini": "2", "bdMiniList": ["qzone", "tsina", "weixin"], "bdPic": "", "bdStyle": "0", "bdSize": "16" }, "share": {} }; with (document) 0[(getElementsByTagName('head')[0] || body).appendChild(createElement('script')).src = '/static/api/js/share.js?v=89860593.js?cdnversion=' + ~(-new Date() / 36e5)];</script>
+    <script>
+
+    
+           var flag1=false
+
+   $('.search11').click(function(){
+     $(this).toggleClass('cur');
+      if ($(this).hasClass('cur')) {
+        $('.search11').attr('src', '/static/picture/delte.png')
+            $('.inputs').fadeIn();
+   
+    } else {
+       $('.inputs').fadeOut();
+     $('.search11').attr('src', '/static/picture/search (1).png')
+ 
+    }
+ 
+        })
+           
+$('.caidan').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.droplist').fadeIn();
+ $('.caidan').attr('src', '/static/picture/delte.png')
+   
+    } else {
+        $('.droplist').fadeOut();
+     $('.caidan').attr('src', '/static/picture/muen.png')
+ 
+    }
+});
+$('.droplist').on('click', 'li>a', function (e) {
+    var li = $(this).parent('li');
+
+    if (li.find('ul').length > 0) {
+        li.siblings().find('ul').hide();
+        li.siblings().children('a').removeClass('current');
+        $(this).toggleClass('current');
+        li.find('ul').stop(true, true).slideToggle();
+        e.preventDefault();
+    }
+})
+
+        var tids;
+        var flag = false;
+
+$('.headtab>li').hover(function() {
+     clearTimeout(tids)
+    tids = setTimeout(()=>{
+           $(this).find('.tabs-box').stop().slideDown()
+    },100)
+},function() {
+    clearTimeout(tids)
+    $('.tabs-box').hide()
+})
+
+        var wind = $(window).width()
+
+        if(wind>750) {
+            $('.headsuper .rig .imgbox').hover(function () {
+                $(this).find('.xlsbox').stop().fadeIn(500)
+            }, function () {
+                $(this).find('.xlsbox').stop().hide()
+            })
+        } else {
+            $('.headsuper .rig .imgbox').click(function() {
+                $(this).find('.xlsbox').stop().toggle()
+            })
+        }
+
+
+        $('.ynfp1 .imgbox').hover(function () {
+            $(this).find('.xlsbox').stop().fadeIn(500)
+        }, function () {
+            $(this).find('.xlsbox').stop().hide()
+        })
+
+
+        if(wind>750) {
+            $('.toLinks').hover(function () {
+                $(this).find('.linksSelect').stop().slideDown()
+                $('.linksxzk').addClass('on')
+            }, function () {
+                $(this).find('.linksSelect').stop().hide()
+                $('.linksxzk').removeClass('on')
+            })
+        } else {
+            $('.toLinks').click(function() {
+                $(this).find('.linksSelect').stop().toggle()
+                $('.linksxzk').toggleClass('on')
+            })
+        }
+
+
+
+
+$('.sbox').mouseover(function(){
+  
+    $('.tabs-box').hide()
+
+})
+$('.searchicon').click(function () {
+    flag = !flag
+    console.log(flag);
+    if (flag) {
+          $('.searchicons').attr('src', '/static/picture/del.png')
+        $('.searchicon').attr('src', '/static/picture/del.png')
+        $('.headtab').hide()
+        $('.headtab1').show()
+
+
+    } else {
+         $('.searchicons').attr('src', '/images/search(1).png')
+        $('.searchicon').attr('src', '/images/search(2).png')
+        $('.headtab1').hide()
+        $('.headtab').show()
+
+
+    }
+
+})
+       $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+        
+        })
+
+$('.gzherm1').mouseenter(function () {
+   
+    $('.gzhkunag1').fadeIn("slow")
+})
+$('.gzherm1').mouseleave(function () {
+
+    $('.gzhkunag1').hide()
+})
+$('.yuyanqiehuan1').mouseenter(function () {
+    
+    $('.xuanyy').fadeIn("slow")
+})
+$('.yuyanqiehuan1').mouseleave(function () {
+   
+    $('.xuanyy').hide()
+})
+$(window).scroll(function () {
+    $('.tabs-box').hide()
+    if ($(this).scrollTop() > 0) {
+        $('.head').attr("class",'head1')
+        $('.sbox').mouseover(function () {
+        $('.head').attr("class",'head1')
+        })
+
+    } else {
+        $('.head1').attr("class",'head')
+    
+        $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+           
+
+        })
+
+    }
+})
+
+
+   $(window).scroll(function () {
+        if ($(this).scrollTop() > 769) {
+
+
+            $('.rightnav').show()
+
+        } else {
+            $('.rightnav').hide()
+
+        }
+    })
+
+  $(".rvan5").click(function () {
+        $("body,html").animate({
+            scrollTop: 0
+        }, 300)
+    });
+    $('.rvan5').mousemove(function () {
+        
+$('.rvan5').css('color', '#C8C8C8')
+    })
+
+    $('.rvan5').mouseout(function () {
+        
+        $('.rvan5').css('color', 'black')
+    })
+    $('.rvan4').mousemove(function () {
+        
+        $('.dianhua').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan4').mouseout(function () {
+        
+        $('.dianhua').hide()
+    })
+    $('.rvan3').mousemove(function () {
+        
+        $('.douyin').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan3').mouseout(function () {
+        
+        $('.douyin').hide()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mousemove(function () {
+        
+        $('.ckwxewm').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mouseout(function () {
+        
+        $('.ckwxewm').hide()
+
+    })
+
+    $('.rvan1').mousemove(function () {
+        
+
+        $('.lxbg').show()
+    })
+    $('.rvan1').mouseout(function () {
+        
+        // $('.lxbg').hide()
+    })
+    $('.gbzx').click(function () {
+        $('.lxbg').hide()
+    })
+
+// pcfoot
+
+$('.mnav').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.mbjj').fadeIn();
+
+    } else {
+        $('.mbjj').fadeOut();
+    }
+});
+    $(document).ready(function(){
+  $('.tabs-box img').wrap('<div class="timgs"></div>');
+});
+ $('.ckmim img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#iptpwd').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#iptpwd').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.ckmim1 img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#ipt_pwd2').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#ipt_pwd2').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.closecard').click(function () {
+            $('.loginbox').hide()
+        })
+        $('.loginin').click(function () {
+            $('.loginbox').show()
+            $('.logincard').show()
+            $('.registercard').hide()
+        })
+        $('.registerin').click(function () {
+            $('.logincard').hide()
+            $('.registercard').show()
+        })
+        $('.waytologin').click(function () {
+            $(this).toggleClass('logbyyzm');
+            if ($(this).hasClass('logbyyzm')) {
+                $(this).html('我要用密码登录')
+               // $('.loiway input').attr("placeholder", "短信验证码")
+               $('.getyzm').attr("style", "display:block;")
+
+               $('#ipt_code').show()
+               $('#iptpwd').hide()
+                $('.ckmim').hide()
+               $('.loginwa1').hide()
+               $('.loginwa2').show()
+            } else {
+                $(this).html('我要用验证码登录')
+                //$('.loiway input').attr("placeholder", "密码")
+                $('.getyzm').hide()
+                $('.ckmim').show()
+                 $('#ipt_code').hide()
+               $('#iptpwd').show()
+
+               $('.loginwa1').show()
+               $('.loginwa2').hide()
+            }
+        })
+
+        const counterUp = window.counterUp.default
+        const callback = entries => {
+            entries.forEach(entry => {
+                const el = entry.target
+                if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+                    counterUp(el, {
+                        duration: 500,
+                        delay: 10,
+                    })
+                    el.classList.add('is-visible')
+                } else {
+                    el.classList.remove('is-visible')
+                }
+            })
+        }
+        const IO = new IntersectionObserver(callback, {
+            threshold: 1
+        })
+        const els = document.querySelectorAll('.counters')
+        els.forEach((el) => { IO.observe(el) })
+
+    </script>
+
+    <script src="/static/js/new.js"></script>
+    
+    
+
+{% include "_footer.html" %}
+</body>
+</html>

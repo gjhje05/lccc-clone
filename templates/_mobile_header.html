@@ -1,0 +1,85 @@
+<!-- 手机头部 -->
+<div class="mbshow mbsuper"></div>
+
+<script>
+    var wind = $(window).width()
+    if(wind<=750) {
+        $('.mbsuper').append($('.headsuper'))
+    }
+</script>
+
+<div class="mheader" id="mhead">
+    <a href="/" class="skt">
+        <img src="/static/image/logo1.png" alt="老挝重庆商会"></a>
+    <div class="inputs">
+        <input type="text" id="mobsearchText" onkeydown="if(event.keyCode == 13){search(mobsearchText.value);return false;}">
+        <input type="button" value="" onclick="search(mobsearchText.value)">
+    </div>
+    <div class="mheaderr">
+    <div class="mleimd">
+            <div class="loginbtn"></div> </div>
+        <a class="gja">
+            <img class="search11" src="/static/picture/search (1).png" alt=""></a> <a class="dka">
+                <img class="caidan" src="/static/picture/muen.png" alt=""></a>
+    </div>
+</div>
+<div class="droplist" style="display: none;">
+    <ul>
+        <li class="nbg"><a href="/">首页</a> </li>
+
+            <li style=""><a>
+            关于我们
+            <div class="plus"></div>
+            <div class="minus"></div>
+        </a>
+              <ul>
+                <li><a href='/about#about' target="_self">商会简介</a></li>
+                <li><a href='/chairman' target="_self">会长致辞</a></li>
+                <li><a href='/about#jg' target="_self">组织架构</a></li>
+                <li><a href='/about#zhzc' target="_self">商会章程</a></li>
+                <li><a href='/contact' target="_self">联系我们</a></li>
+              </ul>
+        </li>
+            <li style=""><a>
+            商会动态
+            <div class="plus"></div>
+            <div class="minus"></div>
+        </a>
+              <ul><li><a href='/category/1' target="_self">商会动态</a></li> </ul>
+        </li>
+            <li style=""><a>
+            商会成员
+            <div class="plus"></div>
+            <div class="minus"></div>
+        </a>
+              <ul>
+                <li><a href='/chairman' target="_self">会长</a></li>
+                <li><a href='/council_member' target="_self">理事单位</a></li>
+              </ul>
+        </li>
+            <li style=""><a>
+            会员服务
+            <div class="plus"></div>
+            <div class="minus"></div>
+        </a>
+              <ul>
+                <li><a href='/contact' target="_self">商会服务</a></li>
+              </ul>
+        </li>
+            <li style=""><a>
+            会员资讯
+            <div class="plus"></div>
+            <div class="minus"></div>
+        </a>
+              <ul>
+                <li><a href='/category/2' target="_self">经贸信息</a></li>
+                <li><a href='/category/4' target="_self">老挝风情</a></li>
+              </ul>
+        </li>
+    </ul>
+
+    <div class="dropSearch">
+        <input type="text" placeholder="请输入关键词..." id="mobsearchText1" onkeydown="if(event.keyCode == 13){search(mobsearchText1.value);return false;}">
+        <div class="dropSearchbtn" onclick="search(mobsearchText1.value)"></div>
+    </div>
+</div>

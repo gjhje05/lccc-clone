@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>📊 管理后台</h2><p>欢迎, {{ username }}</p></div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item">📊 仪表盘</a>
+                <a href="/admin/articles" class="nav-item">📰 文章管理</a>
+                <a href="/admin/categories" class="nav-item">📁 分类管理</a>
+                <a href="/admin/members" class="nav-item active">🏛️ 理事单位</a>
+                <a href="/admin/messages" class="nav-item">💬 留言管理</a>
+                <a href="/admin/settings" class="nav-item">⚙️ 系统设置</a>
+                <a href="/admin/page-settings" class="nav-item">📄 页面内容设置</a>
+                <a href="/admin/banners" class="nav-item">🖼️ 轮播管理</a>
+                <a href="/admin/backup" class="nav-item">💾 数据备份</a>
+                <a href="#" class="nav-item" onclick="logout()">🚪 退出登录</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            
+            <div class="toolbar"><button class="btn btn-primary" onclick="showEditor()">➕ 新建理事单位</button></div>
+            <table class="admin-table" id="memberTable">
+                <thead><tr><th>ID</th><th>姓名</th><th>职位</th><th>公司</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+
+    <div class="modal" id="editorModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeEditor()">&times;</span>
+            <h2 id="editorTitle">新建理事单位</h2>
+            <form id="memberForm">
+                <input type="hidden" id="editId" value="0">
+                <div class="form-group"><label>姓名 *</label><input type="text" id="mName" required></div>
+                <div class="form-group"><label>职位/头衔</label><input type="text" id="mTitle"></div>
+                <div class="form-group"><label>公司/单位</label><input type="text" id="mCompany"></div>
+                <div class="form-group"><label>头像</label><div class="upload-row"><input type="text" id="mAvatar" placeholder="/upload/..."><button type="button" class="upload-btn" onclick="uploadImg('mAvatar')">📁 上传</button></div></div>
+                <div class="form-group"><label>排序 (数字越小越靠前)</label><input type="number" id="mSort" value="0"></div>
+                <div class="form-group"><label><input type="checkbox" id="mPublished" checked> 显示</label></div>
+                <button type="submit" class="btn btn-primary">保存</button>
+                <button type="button" class="btn" onclick="closeEditor()">取消</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        async function logout() { await fetch('/api/auth/logout', {method:'POST'}); window.location.href='/admin/login'; }
+
+        async function loadMembers() {
+            const resp = await fetch('/api/members');
+            const data = await resp.json();
+            const tbody = document.querySelector('#memberTable tbody');
+            tbody.innerHTML = data.data.map(m => `<tr>
+                <td>${m.id}</td>
+                <td>${m.name}</td>
+                <td>${m.title || '-'}</td>
+                <td>${m.company || '-'}</td>
+                <td>${m.sort_order}</td>
+                <td>${m.is_published ? '✅' : '❌'}</td>
+                <td class="action-cell">
+                    <button class="btn-sm" onclick="editMember(${m.id})">✏️</button>
+                    <button class="btn-sm btn-danger" onclick="deleteMember(${m.id})">🗑️</button>
+                </td>
+            </tr>`).join('');
+        }
+
+        function showEditor() {
+            document.getElementById('editorTitle').textContent = '新建理事单位';
+            document.getElementById('editId').value = 0;
+            ['mName','mTitle','mCompany','mAvatar'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('mSort').value = 0;
+            document.getElementById('mPublished').checked = true;
+            document.getElementById('editorModal').style.display = 'flex';
+        }
+
+        function closeEditor() { document.getElementById('editorModal').style.display = 'none'; }
+
+        async function editMember(id) {
+            const resp = await fetch('/api/members');
+            const data = await resp.json();
+            const m = data.data.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('editorTitle').textContent = '编辑理事单位';
+            document.getElementById('editId').value = m.id;
+            document.getElementById('mName').value = m.name;
+            document.getElementById('mTitle').value = m.title || '';
+            document.getElementById('mCompany').value = m.company || '';
+            document.getElementById('mAvatar').value = m.avatar || '';
+            document.getElementById('mSort').value = m.sort_order;
+            document.getElementById('mPublished').checked = m.is_published == 1;
+            document.getElementById('editorModal').style.display = 'flex';
+        }
+
+        async function deleteMember(id) {
+            if (!confirm('确定删除？')) return;
+            const resp = await fetch(`/api/members/${id}`, {method:'DELETE'});
+            const data = await resp.json();
+            alert(data.msg);
+            if (data.code === 0) loadMembers();
+        }
+
+        document.getElementById('memberForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editId').value;
+            const body = {
+                name: document.getElementById('mName').value,
+                title: document.getElementById('mTitle').value,
+                company: document.getElementById('mCompany').value,
+                avatar: document.getElementById('mAvatar').value,
+                sort_order: parseInt(document.getElementById('mSort').value),
+                is_published: document.getElementById('mPublished').checked ? 1 : 0,
+            };
+            const method = id === '0' ? 'POST' : 'PUT';
+            const url = id === '0' ? '/api/members' : `/api/members/${id}`;
+            const resp = await fetch(url, {method, headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+            const data = await resp.json();
+            alert(data.msg);
+            if (data.code === 0) { closeEditor(); loadMembers(); }
+        });
+
+        async function uploadImg(targetId) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async function() {
+                if (!input.files[0]) return;
+                const fd = new FormData();
+                fd.append('file', input.files[0]);
+                const resp = await fetch('/api/upload', { method: 'POST', body: fd });
+                const data = await resp.json();
+                if (data.code === 0 && data.data && data.data.url) {
+                    document.getElementById(targetId).value = data.data.url;
+                } else {
+                    alert('上传失败: ' + (data.msg || '未知错误'));
+                }
+            };
+            input.click();
+        }
+
+        loadMembers();
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<div class="head2" id="header11">
+  <header>
+        <div class="headsuper">
+                    <div class="lef">
+                        <div class="els">
+                            <img src="/static/picture/hslx1.png" alt="">
+                            <a href="tel:(+856) 2097668276 ">
+                                (+856) 2097668276 </a>
+                        </div>
+                        <div class="els">
+                            <img src="/static/picture/hslx2.png" alt="">
+                            <a href="mailto:lccc@lccc.la">
+                                lccc@lccc.la</a>
+                        </div>
+                    </div>
+                    <div class="rig">
+                        <span>关注我们：</span>
+                        <div class="imgbox">
+                            <img src="/static/picture/hsfl.png" alt="">
+                            <div class="xlsbox">
+                                
+                            </div>
+                        </div>
+                    </div>
+                
+        </div>
+
+        <div class="headxia">
+            <a href="/" class="logo" title="首页"></a>
+            <ul class="headtab">
+              
+                        <li indx="0" id="menu1" style="">
+                        <a href="/about">
+                            关于我们</a>
+                            <div class="tabs-box" data-wow-duration="0.6s" data-wow-delay="0.4s" style="display: none;">
+                                <img src="/static/picture/46052503141613405101.jpg" alt=""><ul><li><a href='/about#about' target="_self">商会简介</a></li><li><a href='/chairman' target="_self">会长致辞</a></li><li><a href='/about#jg' target="_self">组织架构</a></li><li><a href='/about#zhzc' target="_self">商会章程</a></li><li><a href='/contact' target="_self">联系我们</a></li> </ul>
+                            </div>
+                        </li>
+                    
+                        <li indx="1" id="menu2" style="">
+                        <a href="/category/1">
+                            商会动态</a>
+                            <div class="tabs-box" data-wow-duration="0.6s" data-wow-delay="0.4s" style="display: none;">
+                                <img src="/static/picture/57862503141616395223.jpg" alt=""><ul><li><a href='/category/1' target="_self">商会动态</a></li> </ul>
+                            </div>
+                        </li>
+                    
+                        <li indx="2" id="menu3" style="">
+                        <a href="/chairman">
+                            商会成员</a>
+                            <div class="tabs-box" data-wow-duration="0.6s" data-wow-delay="0.4s" style="display: none;">
+                                <img src="/static/picture/26322503141614575695.jpg" alt=""><ul><li><a href='/chairman' target="_self">会长</a></li><li><a href='/council_member' target="_self">理事单位</a></li> </ul>
+                            </div>
+                        </li>
+                    
+                        <li indx="3" id="menu162" style="">
+                        <a href="/contact">
+                            会员服务</a>
+                            <div class="tabs-box" data-wow-duration="0.6s" data-wow-delay="0.4s" style="display: none;">
+                                <img src="/static/picture/58262503141615267216.jpg" alt=""><ul><li><a href='/contact' target="_self">商会服务</a></li> </ul>
+                            </div>
+                        </li>
+                    
+                        <li indx="4" id="menu4" style="">
+                        <a href="/category/2">
+                            会员资讯</a>
+                            <div class="tabs-box" data-wow-duration="0.6s" data-wow-delay="0.4s" style="display: none;">
+                                <img src="/static/picture/91072503141615513418.jpg" alt=""><ul><li><a href='/category/2' target="_self">经贸信息</a></li><li><a href='/category/4' target="_self">老挝风情</a></li> </ul>
+                            </div>
+                        </li>
+                    
+                        <!--<li indx="5" id="menu307" style="">
+                        <a href="/practical">
+                            实用信息</a>
+                            <div class="tabs-box" data-wow-duration="0.6s" data-wow-delay="0.4s" style="display: none;">
+                                <img src="/static/picture/50032503141616544105.jpg" alt=""><ul><li><a href='Practical-Information.html' target="_self">实用资讯</a></li><li><a href='Investment-Guide.html' target="_self">投资指南</a></li><li><a href='33.html' target="_self">老挝风情</a></li><li><a href='Economic-Trade.html' target="_self">经贸信息</a></li><li><a href='Combat-Coronavirus.html' target="_self">抗疫专栏</a></li> </ul>
+                            </div>
+                        </li>-->
+                    
+              
+            </ul>
+            <ul class="headtab1" style="display: none;">
+                <input type="text" class="headinp" placeholder="请输入关键词..." id="searchText" onkeydown="if(event.keyCode == 13){search(searchText.value);return false;}">
+                <input type="button" value="" class="headinpbtn" onclick="search(searchText.value)">
+            </ul>
+            <script type="text/javascript">
+                function search(stext) {
+                    if (stext != null && stext.toString().length > 0 && stext.replace(/(^\s*)|(\s*$)/g, "") != "") {
+                        $.ajax({
+                            type: "Post",
+                            dataType: "text",
+                            url: "/search.aspx",
+                            data: { "stxt": stext },
+                            async: false,
+                            success: function (msg) {
+                            window.location.href = "/search/" + stext;
+                            },
+                            error: function () {
+                                failFun("加载失败");
+                            }
+                        });
+                    }
+                    else {
+                        failFun("搜索内容不能为空");
+                    }
+                }
+            </script>
+            <div class="headright">
+                <a class="joinsh" href="/contact">
+                    <span class="spans">加入商会</span>
+                </a>
+
+                <div class="searchicon1">
+                    <img class="searchicons" src="/static/picture/search(1).png" alt="">
+                    <img class="searchicon" src="/static/picture/search(2).png" alt="">
+                </div>
+                <div class="gzherm1">
+                    <img src="/static/picture/wechat1.png" alt="">
+                    <img class="gzherm" src="/static/picture/wechat2.png" alt="">
+                    <div class="gzhkunag1" style="display: none;">
+                        
+                                <div class="gzhkunag11">
+                                    
+                                    <p>
+                                        微信公众号</p>
+                                </div>
+                            
+                    </div>
+                </div>
+                <div class="yuyanqiehuan1">
+                    <img src="/static/picture/diuqiu1.png" alt="">
+                    <img class="yuyanqiehuan" src="/static/picture/diqiu2.png" alt="">
+                    <div class="xuanyy" style="display: none;">
+                        <div class="xuanyy11">
+                            <p>
+                                <a>中 文</a></p>
+                            <p>
+                                <a>English</a></p>
+                        </div>
+                    </div>
+                   
+                </div>
+                 <div class="loginbtn"></div>
+            </div>
+        </div>
+  </header>
+</div>

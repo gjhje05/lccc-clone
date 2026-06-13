@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📊 管理后台</h2>
+                <p>欢迎, {{ username }}</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item active">📊 仪表盘</a>
+                <a href="/admin/articles" class="nav-item">📰 文章管理</a>
+                <a href="/admin/categories" class="nav-item">📁 分类管理</a>
+                <a href="/admin/members" class="nav-item">🏛️ 理事单位</a>
+                <a href="/admin/messages" class="nav-item">💬 留言管理</a>
+                <a href="/admin/settings" class="nav-item">⚙️ 系统设置</a>
+                <a href="/admin/page-settings" class="nav-item">📄 页面内容设置</a>
+                <a href="/admin/banners" class="nav-item">🖼️ 轮播管理</a>
+                <a href="/admin/backup" class="nav-item">💾 数据备份</a>
+                <a href="#" class="nav-item" onclick="logout()">🚪 退出登录</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">加载中...</div>
+            </div>
+            <div class="recent-section">
+                <h3>最近文章</h3>
+                <table class="admin-table" id="recentTable">
+                    <thead><tr><th>标题</th><th>时间</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script>
+        async function fetchStats() {
+            const resp = await fetch('/api/dashboard/stats');
+            const data = await resp.json();
+            if (data.code !== 0) { window.location.href = '/admin/login'; return; }
+            const s = data.data;
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card"><h3>📰 ${s.article_count}</h3><p>总文章<br><small>已发布: ${s.published_count}</small></p></div>
+                <div class="stat-card"><h3>📁 ${s.cat_count}</h3><p>分类</p></div>
+                <div class="stat-card"><h3>👥 ${s.member_count}</h3><p>成员</p></div>
+                <div class="stat-card"><h3>💬 ${s.msg_unread}</h3><p>未读留言<br><small>共 ${s.msg_total} 条</small></p></div>
+                <div class="stat-card"><h3>👁️ ${s.total_views}</h3><p>总阅读量</p></div>
+            `;
+            const tbody = document.querySelector('#recentTable tbody');
+            tbody.innerHTML = s.recent_articles.map(a => 
+                `<tr><td>${a.title}</td><td>${a.created_at}</td></tr>`
+            ).join('');
+        }
+
+        async function logout() {
+            await fetch('/api/auth/logout', {method:'POST'});
+            window.location.href = '/admin/login';
+        }
+
+        fetchStats();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1500 @@
+﻿
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+{% include "_head.html" %}
+<body>
+{% include "_header.html" %}
+    {% include "_mobile_header.html" %}
+
+    
+<div id="fullscreen" style="display: none;">
+        <div class="mmclose"></div>
+        <img id="fullscreen-image" src="" alt="Fullscreen Image">
+    </div>
+
+    <script>
+        var wind = $(window).width()
+        $(document).ready(function () {
+            if (wind <= 750) {
+                $('.fdimg').click(function () {
+                    $('#fullscreen').show();
+                    $('#fullscreen-image').attr('src', $(this).attr('src'));
+                });
+
+                $('#fullscreen').click(function () {
+                    $(this).hide();
+                });
+            }
+
+            var morejt = `
+        <svg width="17" height="15" viewBox="0 0 17 15" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16.7071 8.20711C17.0976 7.81658 17.0976 7.18342 16.7071 6.79289L10.3431 0.428932C9.95262 0.0384078 9.31946 0.0384078 8.92893 0.428932C8.53841 0.819457 8.53841 1.45262 8.92893 1.84315L14.5858 7.5L8.92893 13.1569C8.53841 13.5474 8.53841 14.1805 8.92893 14.5711C9.31946 14.9616 9.95262 14.9616 10.3431 14.5711L16.7071 8.20711ZM0 8.5H16V6.5H0V8.5Z" />
+                    </svg>
+        `
+
+        $('.yn-more .i').append(morejt)
+        });
+    </script>
+
+    <!-- pc头部 -->
+    <div class="head2" id="header11">
+
+    </div>
+   
+    <div class="mheader" id="mhead">
+
+    </div>
+    <div class="droplist" style="display: none;">
+        <ul>
+            <li class="nbg"><a href="/">首页</a> </li>
+
+              
+                
+                     <li style=""><a>
+                关于我们
+                <div class="plus">
+                </div>
+                <div class="minus">
+                </div>
+            </a>
+                  <ul><li><a href='About-Us.html#about' target="_self">商会简介</a></li><li><a href='About-Us.html#zc' target="_self">会长致辞</a></li><li><a href='About-Us.html#jg' target="_self">组织架构</a></li><li><a href='About-Us.html#zhzc' target="_self">商会章程</a></li><li><a href='ContactUs.html' target="_self">联系我们</a></li> </ul>
+            </li>
+                
+                
+                     <li style=""><a>
+                商会动态
+                <div class="plus">
+                </div>
+                <div class="minus">
+                </div>
+            </a>
+                  <ul><li><a href='News.html' target="_blank">商会动态</a></li> </ul>
+            </li>
+                
+                
+                     <li style=""><a>
+                商会成员
+                <div class="plus">
+                </div>
+                <div class="minus">
+                </div>
+            </a>
+                  <ul><li><a href='Chairman.html' target="_self">会长</a></li><li><a href=' /inside/3/308/309.html' target="_self">领导班子</a></li><li><a href='Council-Member.html' target="_self">理事单位</a></li> </ul>
+            </li>
+                
+                
+                     <li style=""><a>
+                会员服务
+                <div class="plus">
+                </div>
+                <div class="minus">
+                </div>
+            </a>
+                  <ul><li><a href='Join-Us.html' target="_self">如何入会</a></li><li><a href='Service-Introduction.html' target="_self">商会服务</a></li> </ul>
+            </li>
+                
+                
+                     <li style=""><a>
+                会员资讯
+                <div class="plus">
+                </div>
+                <div class="minus">
+                </div>
+            </a>
+                  <ul><li><a href='' target="_self">会员资讯</a></li> </ul>
+            </li>
+                
+                
+                     <li style=""><a>
+                实用信息
+                <div class="plus">
+                </div>
+                <div class="minus">
+                </div>
+            </a>
+                  <ul><li><a href='Practical-Information.html' target="_self">实用资讯</a></li><li><a href='Investment-Guide.html' target="_self">投资指南</a></li><li><a href='33.html' target="_self">印尼风情</a></li><li><a href='Economic-Trade.html' target="_self">经贸信息</a></li><li><a href='Combat-Coronavirus.html' target="_self">抗疫专栏</a></li> </ul>
+            </li>
+                
+           
+        </ul>
+
+        <div class="dropSearch">
+            <input type="text" placeholder="请输入关键词..." id="mobsearchText1" onkeydown="if(event.keyCode == 13){search(mobsearchText1.value);return false;}">
+            <div class="dropSearchbtn" onclick="search(mobsearchText1.value)"></div>
+        </div>
+    </div>
+    
+
+    <div class="sbox" mid="4" strid="22" showtype="244">
+        <div class="mnav1">
+           <div class="mnav">
+                <span>
+                 会员资讯
+                   </span>
+                   <ul class="mbjj"><li class="active"><div class="arrow-right"></div><a class="current" href="" target="_self">会员资讯</a></li></ul>
+                   <div class="mnavicon">
+
+                   </div>
+                <!-- <img  src="/images/xaijiantou.png" alt=""> -->
+            </div>
+        </div>
+      
+        <div class="msban dytoptu">
+        <div id="ContentPlaceHolder1_pnl_banner">
+	
+            <img class="isdisimg" src="/static/picture/49572502241208336462.jpg">
+            <video class="isdisvideo" src="" loop="loop" muted="muted" preload="auto" autoplay="" playsinline="" -webkit-playsinline="" class="myVid3" controlslist="nodownload" style="width: 100%;"></video>
+
+            <div class="ttxxtt">
+                <div class='text2 wow fadeInUp' data-wow-duration='0.4s' data-wow-delay='0.4s'>会员资讯</div><div class='text22 wow fadeInUp' data-wow-duration='0.6s' data-wow-delay='0.6s'>宣介、促进、调研、指导、服务、保障</div>
+            </div>
+             
+            <div class="shinav">
+                <a class="li current" href="" target="_self">会员资讯</a>
+            </div>
+            <a class="tiaodong"></a>
+              
+</div>
+               
+        </div>
+        
+
+        <script>
+            var isdyws = new Swiper('.isdyws',{
+                autoplay: true,
+                loop:true,
+                pagination: {
+                el: '.swiper-pagination',
+                clickable:true,
+                },
+                navigation: {
+                  nextEl: '.swiper-button-next',
+                  prevEl: '.swiper-button-prev',
+                },
+            })
+
+            $('.msban .next').click(function() {
+                $('html, body').animate({
+                    scrollTop: $(window).height() - $("#header11").height() + 5
+                }, 600); // 600 毫秒的动画时间
+            });
+        </script>
+
+
+        <div class="toOther">
+            <div class="left">
+                <div class="presentPage">
+                    会员资讯
+                </div>
+                <a href="/">首页</a><span class="spans">·</span><a href="">
+                    会员资讯</a>
+            </div>
+            <!-- 锚记导航 -->
+            <div class="right">
+              <a class="li current" href="" target="_self">会员资讯</a>
+            </div>
+        </div>
+
+
+        
+        <div id="ContentPlaceHolder1_pnl_tmenu">
+	
+            <span id="ContentPlaceHolder1_lab_tmenu"></span>
+            <div class="me3" style="position: relative;">
+                
+                <div class="mu3b"></div>
+                
+            </div>
+        
+</div>
+
+        <script>
+            
+            if($('.me3 ul').length>0) {
+                $('.htit').show()
+                $('.sbox').addClass('sbox3')
+            }else {
+                $('.me3').hide()
+            }
+
+           
+
+            let totalWidth = 0;
+            $($('.sTh .container ul')).children().each(function() {
+                totalWidth += $(this).outerWidth(true); 
+            });
+            if(totalWidth<= $('.sTh .container').width()) {
+                $('.mu3b').addClass('noscroll')
+            }
+
+        </script>
+
+          
+        
+            
+        
+        
+        
+        <div id="ContentPlaceHolder1_pnl_common">
+	
+            <div class="newstab">
+                <ul class="mbjj"><li class="active"><div class="arrow-right"></div><a class="current" href="" target="_self">会员资讯</a></li></ul>
+            </div>
+            <div class="companyjj">
+                <div id="ContentPlaceHolder1_baseTitle"> 
+	</div>
+                <div id="ContentPlaceHolder1_pnl_common2">
+                    
+                
+                    
+                    
+                    
+                    
+                    
+
+                       
+
+           
+                    
+                    
+                    
+                    
+                    <div id="ContentPlaceHolder1_pnl_article4">
+		
+                        <div class="n-lb5 articles4">
+                            
+                           
+                            <ul class="articles4List">
+                                
+                                        <!--<li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1987.html" title="“国家电投绿色东盟奖学金”颁奖活动暨 东盟绿色发展路径研讨座谈会顺利举办" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/图片1202332310732.png" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        “国家电投绿色东盟奖学金”颁奖活动暨 东盟绿色发展路径研讨座谈会顺利举办
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2023-03-23
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       3月18日，国家电投集团广西公司与广西民族大学在邕共同举办“国家电投绿色东盟奖学金”颁奖活动暨东盟绿色发展路径研讨座谈会。来自柬埔寨、印尼、老挝、马来西亚、缅甸、泰国、越南等7国驻南宁及广州总领事、领事，中国—东盟博览...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1986.html" title="陈宏：要给“一带一路”带去更多的光亮" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/图片120222894429.png" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        陈宏：要给“一带一路”带去更多的光亮
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2022-02-08
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       “我们在印尼，代表的不仅是个人，也是代表大唐，更是代表祖国。要给‘一带一路’带去更多的光亮。我们不能给企业丢脸，更不给咱们中国丢脸”，这是陈宏在大唐印尼金光公司跟同志们说的最多的话。       2022年1月8日，中国大唐印...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1985.html" title="葛洲坝集团：签下印尼「年产200万吨氧化铝精炼厂」项目" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/default.jpg" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        葛洲坝集团：签下印尼「年产200万吨氧化铝精炼厂」项目
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-06-21
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       近日，中国能建葛洲坝集团与印尼拉曼矿业公司（PT. LAMAN MINING）正式签署印尼氧化铝精炼厂项目EPC合同，成功突破印尼大型冶金工业领域市场。     据了解，该项目距离印尼西加里曼丹省府坤甸市直线距离约180公里，主要工作...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1984.html" title="中国能源建设附属公司：签订印尼13.9亿美元施工合同" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/35162503271308231790.jpg" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        中国能源建设附属公司：签订印尼13.9亿美元施工合同
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-06-09
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       中国能源建设(03996.HK)公布，近日，公司之附属公司“中国葛洲坝集团股份有限公司”印度尼西亚代表处（牵头人）与其他两家公司组成的联合体签订印度尼西亚“拉曼氧化铝精炼厂”项目在岸施工合同协议，公司之附属公司中国葛洲坝...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1983.html" title="印尼总统佐科视察雅万高铁建设情况" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/202105181936233244.jpg" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        印尼总统佐科视察雅万高铁建设情况
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-05-18
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       中新社雅加达5月18日电 (记者 林永传)印尼总统佐科18日到雅万高铁建设工地，现场视察项目建设情况。　　印尼海洋与投资事务统筹部长卢胡特、国企部长艾瑞克、财政部长英卓华及政府相关部门人员，中国驻印尼大使肖千和中印尼...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1982.html" title="中银雅加达分行成功签约印尼国家电力公司（PLN）保函合作银行" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/default.jpg" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        中银雅加达分行成功签约印尼国家电力公司（PLN）保函合作银行
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-05-14
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       近期，雅加达分行成功签约印尼国家电力公司（PLN），正式成为PLN的保函合作银行，并成为首家签约的中资银行，不仅为客户提供常规保函服务，还提供通过网银、API接口等模式进行保函查询、下载等一系列增值服务，为广大中资企业参...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1981.html" title="通讯：印尼中资电站里的“开心农场”" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/202105081941092434.png" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        通讯：印尼中资电站里的“开心农场”
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-05-08
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       “五一”国际劳动节，印尼明古鲁电站。几名轮休的中国“小伙伴”又不约而同来到站内的“开心农场”，或收获蔬菜果实、或浇水培土施肥。只见一棵棵果树果实低垂，一片片菜地绿意盎然，墙角棚子里的百香果让人眼前一亮。置身其间，让人...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1980.html" title="“五一”鏖战正酣：雅万高铁建设进入关键阶段" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/202503271428187475.png" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        “五一”鏖战正酣：雅万高铁建设进入关键阶段
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-05-08
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       人民网雅加达5月5日电 (记者张杰)“五一”期间恰逢印尼穆斯林开斋节，浓厚的节日氛围丝毫不影响雅万高铁建设推进势头，从雅加达到万隆沿线，桥墩林立、机械腾挪，假期期间随处可见高铁建设工人忙碌的身影，成为雅万高铁建设工...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1979.html" title="中国电建签署印尼奇拉塔漂浮光伏项目" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/202104301610092674.jpg" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        中国电建签署印尼奇拉塔漂浮光伏项目
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-04-30
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       导语当地时间4月29日下午，中国电建印尼代表处与阿联酋马斯达尔（Masdar）能源公司及印尼爪哇巴厘发电投资公司（PJBI）签署了印尼奇拉塔漂浮光伏项目EPC合同及运维合同。国际公司印尼代表处总代表过晓丹、华东院副总经理刘明...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1978.html" title="五菱Almaz RS荣获2021年度 “最佳汽车奖”暨“最佳最佳SUVSUV汽油车汽油车””奖" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/202104282008450420.jpg" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        五菱Almaz RS荣获2021年度 “最佳汽车奖”暨“最佳最佳SUVSUV汽油车汽油车””奖
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-04-28
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       【本报讯】2021年4月24 日，雅加达五菱汽车（Wuling）凭借其最新的SUV产品线，在印尼汽车业中受到赞赏。 Almaz RS于上月底推出，在今天通过汽车电视YouTube频道和 Instagram @otomotifweekly举行的Otomotif Award 2021活 动 ...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1977.html" title="肖千大使同卢胡特统筹部长联合考察雅万高铁" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/202104241956332911.jpg" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        肖千大使同卢胡特统筹部长联合考察雅万高铁
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2021-04-14
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       4月12日，肖千大使应邀同印尼海洋与投资统筹部长卢胡特联合考察雅万高铁项目施工现场，印尼交通部长布迪、西爪哇省省长利德万、国企部副部长迪科、海投部副部长赛托等陪同。考察团乘坐直升机视察项目全线工点，重点考察帕达...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+                                        <li class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s"><a href="1976.html" title="中国驻印尼大使肖千到雅万高铁项目现场调研" target="_blank">
+                                                <div class="left">
+                                                    <img src="/static/picture/default.jpg" alt="">
+                                                </div>
+
+                                                <div class="right">
+                                                    <div class="articles4title">
+                                                        中国驻印尼大使肖千到雅万高铁项目现场调研
+                                                    </div>
+                                                    <div class="articles4date">
+                                                        2019-12-23
+                                                    </div>
+                                                    <div class="articles4desc">
+                                                       12月21～22日，中国驻印尼大使肖千到雅万高铁项目进行现场调研。　　中国国家铁路集团有限公司副总工程师、中国铁路国际有限公司董事长杨忠民，雅万高铁承包商联合体（HSRCC）指挥长肖颂新，中印尼高铁有限公司（KCIC）工程董事辛...
+                                                    </div>
+                                                    <div class="articles4more">
+                                                        MORE
+                                                        <span></span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>-->
+                                    
+                            </ul>
+                        </div>
+                        
+                        <script>
+                            $('.articles4 .articles4List li').each(function() {
+                                if ($(this).find('.left').find('img').attr('src') === '/App/images/default.jpg') {
+                                    $(this).find('.left').hide()
+                                }
+                            })
+                        
+                        </script>
+                    
+	</div>
+
+
+
+                    
+                    
+                    
+                    
+
+                       
+                    
+                      
+                    
+                    
+                       
+
+                      
+                    
+                    
+                    
+
+                      
+                  
+                      
+                    
+                     
+                    
+                    
+                    
+
+                           
+                    
+
+
+                    
+                    
+                    
+                      
+                    
+                    
+                    
+                    
+                      
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+
+                </div>
+            </div>
+        
+</div>
+        
+        
+        
+        
+        
+        
+          
+        
+
+               
+        
+
+           
+        
+
+             
+        
+        
+        
+        
+        
+        
+              
+        
+
+            
+                    
+                    
+                    
+                    
+        <script type="text/javascript">
+        
+          function ChangeDiv(divId, zDivCount) {
+            for (i = 1; i <= zDivCount; i++) {
+                document.getElementById("a_" + i).style.display = "none";
+                $("#b_" + i).removeClass("current");
+            }
+            document.getElementById("a_" + divId).style.display = "block";
+            $("#b_" + divId).addClass("current");
+        }
+    var mid = "4"
+            var strid = "22";
+            var showType = "244"
+            var typeName = "会员资讯"
+            var wind = $(window).width()
+            var sp = ""
+            var isdimg = "/App/images/49572502241208336462.jpg"
+
+           
+
+            $(function() {
+                
+            var mid = "4"
+            var strid = "22";
+            var showType = "244"
+            var typeName = "会员资讯"
+            var sp = ""
+            var wind = $(window).width()
+            if(mid==7&&strid==26){
+                
+            }
+            if(mid==7&&strid==29){
+                $('.baseTitle').hide()
+            }
+          
+            if (mid != null && mid != "") {
+                document.getElementById('menu' + mid).className = "current";
+            }
+
+         
+            
+
+            })
+
+            
+
+
+            console.log(mid,"mid");
+            console.log(strid,"strid");
+            console.log(showType,"showType",typeName);
+            console.log(1111);
+            console.log("视频",sp)
+
+
+         if(mid==31){
+            
+         }
+            
+
+            if(showType == 77) {
+                $('.arrow-right1').attr('style','display:block;')
+            }else {
+                $('.arrow-right1').attr('style','display:none;')
+            }
+
+            if(showType == 71) {
+                $('.baseTitle').hide()
+            }
+            if(showType == 63) {
+                $('.companyjj').css('background','#F5F7F9')
+            }
+            if(showType == 778) {
+                $('.companyjj').removeClass('companyjj')
+                $(".baseTitle").hide()
+            }
+            if(wind > 750 ) {
+                console.log("ppcc")
+                
+                if(showType == 82 || showType == 844 || showType == 53|| showType == 84) {
+                    $('.baseTitle').hide()
+                }
+            }else {
+                
+                if(showType == 82 || showType == 844 || showType == 53|| showType == 84) {
+                    $('.baseTitle').show()
+                }
+
+                if(showType == 1) {
+                    $('.pcdy').show()
+                }
+                if(showType == 21) {
+                $('.baseTitle').hide()
+                $('.companyjj').css({"padding-top":"0"})
+            }
+            }
+
+            
+
+            if(showType == 65 || showType == 66|| showType == 667) {
+                $('.companyjj').hide()
+            }
+
+            if(showType == 75) {
+                $('.thelist').attr('class','ImgList2 clearfix list thelist')
+            }
+
+            if(showType == 76) {
+                $('.thelist').attr('class','logoList clearfix list thelist')
+            }
+            
+            if(showType == 77) {
+                $('.thelist').attr('class','clearfix list thelist')
+                $('.lb-4').addClass('hjlist')
+            }
+
+            if(showType == 556) {
+                $('.msban').addClass('lx5bannertext')
+            }
+
+            if(showType == 1) {
+                $('.companyjj').addClass('pageNormal')
+            }
+            if(showType == 778) {
+                $('.sTh').hide()
+                $("#ContentPlaceHolder1_pnl_fy").hide()
+            }
+            
+
+            if (mid != null && mid != "") {
+                document.getElementById('menu' + mid).className = "current";
+            }
+
+           console.log("三级菜单长度",$(".sTh ul li").size())
+           if($(".sTh ul li").size()>0) {
+               
+               $('.baseTitle').hide()
+                $('.companyjj').css({"padding-top":"0"})
+           }else {
+               
+               if(wind > 750) {
+                
+               }
+           }
+
+            
+           if(sp != '') {
+               $('.isdisvideo').css('display','block')
+               console.log('显示视频')
+           }else {
+               $('.isdisvideo').css('display','none')
+               console.log('隐藏视频')
+           }
+
+            if($('.fy-con').children().length <= 0) {
+                $('.fy').css('margin','0')
+          }
+
+          var teams = new Swiper('.teams', {
+            slidesPerView: 4,
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-teams',
+                clickable: true,
+            },
+            breakpoints: {
+                320: {
+                    slidesPerView: 2,
+                    spaceBetween:20,
+                },
+                751: {
+                    slidesPerView: 4,
+                }
+            }
+        })
+
+
+        var hzs = new Swiper(".hzs", {
+            loop: true,
+            slidesPerView: 5,
+            autoplay: true,
+            spaceBetween: 25,
+            // slidesPerGroup: 5,
+            pagination: {
+                el: '.swiper-pagination-hzs',
+                clickable: true,
+            },
+        });
+
+        var mbhzs = new Swiper(".mbhzs", {
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-mbhz',
+                clickable: true,
+            },
+        });
+
+
+        var honors = new Swiper('.honors', {
+            loop: true,
+            slidesPerView: 4,
+            spaceBetween: 30,
+            autoplay: true,
+
+            pagination: {
+                el: '.swiper-pagination-honors',
+                clickable: true,
+            },
+        })
+
+        var mbhonors = new Swiper(".mbhonors", {
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-mbhonors',
+                clickable: true,
+            },
+        });
+
+        var swiper = new Swiper(".dsjcen .myyratswiper", {
+            autoplay:true,
+        breakpoints: {
+ 320:{
+  slidesPerView: 1,
+      spaceBetween: 10,
+ },
+    750:{
+        spaceBetween: 10,
+    slidesPerView: 4,
+ }
+  },
+        spaceBetween: 30,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+
+        if($('.content').find('dy2').length>0 || $('.content1').find('dy2').length>0) {
+            $('.content').css({
+                'margin':'0',
+                'padding':'0',
+            })
+            $('.content1').css({
+                'margin':'0',
+                'padding':'0',
+            })
+        }
+
+          
+           
+        </script>
+        <script type="text/javascript">
+            $(function () {
+
+// $('.mbjj li:first a').before('<div class="arrow-right"></div>')
+// $('.mbjj li:first a').css('padding-left','.25rem')
+
+var mid = "4"
+            var strid = "22";
+
+            if(mid==31&&strid==35){
+                
+            }
+            if(mid==3){
+            $('#ContentPlaceHolder1_pnl_tmenu').show()
+         }
+                var var_mid = "/App/images/49572502241208336462.jpg";
+                if (var_mid != "/App/images/default.png") {
+                    $("#img_banner").attr("src", var_mid);
+                } else {
+                    $("#img_banner").attr("src", "/images/nybanner2.jpg");
+                }
+
+                if(mid==7 && strid==29){
+                    $('.gotoass ').css('display','flex')                }
+
+// console.log(var_mid,'var_mid');
+                $('.header').css('position', 'absolute');
+
+                //获取滚动条高度
+                $(window).scroll(function () {
+                    var wintop = $(window).scrollTop();
+                    if (wintop > 115) {
+                        $('.tTh').css({
+                            'width': '100%',
+                            'background': '#fff',
+                            'z-index': '999',
+                            'position': 'fixed',
+                            'top': '0',
+                            'left': '0'
+                        });
+                    } else {
+                        $('.tTh').css({
+                            'width': '100%',
+                            'background': '#fff',
+                            'position': 'inherit',
+                            'top': 'inherit',
+                            'left': 'inherit'
+                        });
+                    }
+                });
+
+                
+
+            });
+        </script>
+        
+
+
+        <script type="text/javascript">
+            wow = new WOW({
+                boxClass: 'wow',
+                animateClass: 'animated',
+                offset: 0
+            })
+            wow.init();
+        </script>
+
+
+<script>
+    var navbarContainer = document.querySelector('.sTh');
+   var arrowLeft = document.querySelector('.arrow-left');
+   var arrowRight = document.querySelector('.arrow-right1');
+   var navbarWrapper = document.querySelector('.container');
+   var navbar = document.querySelector('.sTh .container ul');
+   var navItems = document.querySelectorAll('.sTh .container ul li');
+   arrowLeft.addEventListener('click', function () {
+navbarWrapper.scrollBy({
+   left: -100,
+   behavior: 'smooth'
+});
+});
+
+arrowRight.addEventListener('click', function () {
+navbarWrapper.scrollBy({
+   left: 100,
+   behavior: 'smooth'
+});
+});
+
+navbarWrapper ? navbarWrapper.addEventListener('scroll', handleScroll) : '';
+window.addEventListener('resize', handleScroll);
+
+function handleScroll() {
+const scrollLeft = navbarWrapper.scrollLeft;
+const scrollWidth = navbarWrapper.scrollWidth;
+const clientWidth = navbarWrapper.clientWidth;
+
+if (scrollLeft === 0) {
+   arrowLeft.classList.add('hidden');
+} else {
+   arrowLeft.classList.remove('hidden');
+}
+
+if (scrollLeft + clientWidth >= scrollWidth-30) {
+   arrowRight.classList.add('hidden');
+} else {
+   arrowRight.classList.remove('hidden');
+}
+}
+
+handleScroll();
+
+navItems.forEach(function (item) {
+item.addEventListener('click', function (e) {
+   e.preventDefault();
+
+   // 计算当前项相对于导航栏左侧的距离
+   var currentItemOffsetLeft = item.offsetLeft - navbar.offsetLeft;
+   var currentItemMiddlePosition = currentItemOffsetLeft + item.offsetWidth / 2;
+
+   navbarWrapper.scroll({
+       left: currentItemMiddlePosition - navbarWrapper.offsetWidth / 2,
+       behavior: 'smooth'
+   });
+});
+});
+
+
+$('.sTh ul li a').click(function(){
+    console.log($(this).attr('href'));
+
+    window.location.href = $(this).attr('href')
+})
+
+
+
+</script>
+
+   <script src="/static/js/jweixin-1.6.0.js"></script>
+    <script>
+        wx.config({
+            debug: false,
+            appId: '',
+            timestamp: '',
+            nonceStr: '',
+            signature: '',
+            jsApiList: [
+           'updateAppMessageShareData', 'updateTimelineShareData'
+            ]
+        });
+        wx.ready(function () {
+
+            wx.updateAppMessageShareData({
+                title: '会员资讯' - '网站',
+                desc: "网站",
+                link: 'http://yinni1.lmyingxiao.cn/Member-Information.html',
+                imgUrl: 'http://yinni1.lmyingxiao.cn/App/images/15542401230927587524.png',
+                success: function () {
+                    // 设置成功
+                }
+            })
+            wx.updateTimelineShareData({
+                title: '会员资讯' - '网站',
+                link: 'http://yinni1.lmyingxiao.cn/Member-Information.html',
+                imgUrl: 'http://yinni1.lmyingxiao.cn/App/images/15542401230927587524.png',
+                success: function () {
+                    // 设置成功
+                }
+            })
+        });
+      
+    </script>
+
+     <style type="text/css">
+                #bannermap
+                {
+                    top: 0;
+                     width: 19.03rem;
+                    height: 100vh;
+                    filter: brightness(0.5);
+                     overflow:hidden;
+                     left: 0;
+                }
+                #bannermap img{
+                    max-height: none;
+                    animation:none;
+                    width: auto;
+                    max-width: none;
+                }
+            </style>
+
+    </div>
+
+
+      
+    
+    <div id="pnl_xuanfu">  
+</div>
+    <!-- 登录 -->
+
+
+    
+    <!-- 手机foot -->
+    <div class="mfooter">
+        <ul>
+            <li><a>
+                关于我们</a></li>
+            <li><a>
+                商会动态</a></li>
+            <li><a>
+                商会成员</a></li>
+            <li><a>
+                </a></li>
+            <li><a>
+                </a></li>
+        </ul>
+        <p>
+            Copyright © 2023 TCL中环新能源科技股份有限公司版权所有
+            <br>
+            <a>津ICP备05006862号</a>
+            <br>
+            <a class="loginin">登录</a></p>
+  
+          </div>
+       
+           <script>
+
+           $(function() {
+               if($('.fixfooter li').length == 2) {
+                   $('.fixfooter').addClass('fix-2')
+                   $('.mfooter').addClass('fix-2p')
+               } 
+               if($('.fixfooter li').length == 3) {
+                   $('.fixfooter').addClass('fix-3')
+                    $('.mfooter').addClass('fix-3p')
+               } 
+               if($('.fixfooter li').length == 4) {
+                   $('.fixfooter').addClass('fix-4')
+                    $('.mfooter').addClass('fix-4p')
+               } 
+           })
+                
+
+           </script>
+    <!--footer-->
+    <script>
+        window._bd_share_config = { "common": { "bdSnsKey": { "tsina": "" }, "bdText": "", "bdMini": "2", "bdMiniList": ["qzone", "tsina", "weixin"], "bdPic": "", "bdStyle": "0", "bdSize": "16" }, "share": {} }; with (document) 0[(getElementsByTagName('head')[0] || body).appendChild(createElement('script')).src = '/static/api/js/share.js?v=89860593.js?cdnversion=' + ~(-new Date() / 36e5)];</script>
+    <script>
+
+    
+           var flag1=false
+
+   $('.search11').click(function(){
+     $(this).toggleClass('cur');
+      if ($(this).hasClass('cur')) {
+        $('.search11').attr('src', '/static/picture/delte.png')
+            $('.inputs').fadeIn();
+   
+    } else {
+       $('.inputs').fadeOut();
+     $('.search11').attr('src', '/static/picture/search (1).png')
+ 
+    }
+ 
+        })
+           
+$('.caidan').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.droplist').fadeIn();
+ $('.caidan').attr('src', '/static/picture/delte.png')
+   
+    } else {
+        $('.droplist').fadeOut();
+     $('.caidan').attr('src', '/static/picture/muen.png')
+ 
+    }
+});
+$('.droplist').on('click', 'li>a', function (e) {
+    var li = $(this).parent('li');
+
+    if (li.find('ul').length > 0) {
+        li.siblings().find('ul').hide();
+        li.siblings().children('a').removeClass('current');
+        $(this).toggleClass('current');
+        li.find('ul').stop(true, true).slideToggle();
+        e.preventDefault();
+    }
+})
+
+        var tids;
+        var flag = false;
+
+$('.headtab>li').hover(function() {
+     clearTimeout(tids)
+    tids = setTimeout(()=>{
+           $(this).find('.tabs-box').stop().slideDown()
+    },100)
+},function() {
+    clearTimeout(tids)
+    $('.tabs-box').hide()
+})
+
+        var wind = $(window).width()
+
+        if(wind>750) {
+            $('.headsuper .rig .imgbox').hover(function () {
+                $(this).find('.xlsbox').stop().fadeIn(500)
+            }, function () {
+                $(this).find('.xlsbox').stop().hide()
+            })
+        } else {
+            $('.headsuper .rig .imgbox').click(function() {
+                $(this).find('.xlsbox').stop().toggle()
+            })
+        }
+
+
+        $('.ynfp1 .imgbox').hover(function () {
+            $(this).find('.xlsbox').stop().fadeIn(500)
+        }, function () {
+            $(this).find('.xlsbox').stop().hide()
+        })
+
+
+        if(wind>750) {
+            $('.toLinks').hover(function () {
+                $(this).find('.linksSelect').stop().slideDown()
+                $('.linksxzk').addClass('on')
+            }, function () {
+                $(this).find('.linksSelect').stop().hide()
+                $('.linksxzk').removeClass('on')
+            })
+        } else {
+            $('.toLinks').click(function() {
+                $(this).find('.linksSelect').stop().toggle()
+                $('.linksxzk').toggleClass('on')
+            })
+        }
+
+
+
+
+$('.sbox').mouseover(function(){
+  
+    $('.tabs-box').hide()
+
+})
+$('.searchicon').click(function () {
+    flag = !flag
+    console.log(flag);
+    if (flag) {
+          $('.searchicons').attr('src', '/static/picture/del.png')
+        $('.searchicon').attr('src', '/static/picture/del.png')
+        $('.headtab').hide()
+        $('.headtab1').show()
+
+
+    } else {
+         $('.searchicons').attr('src', '/images/search(1).png')
+        $('.searchicon').attr('src', '/images/search(2).png')
+        $('.headtab1').hide()
+        $('.headtab').show()
+
+
+    }
+
+})
+       $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+        
+        })
+
+$('.gzherm1').mouseenter(function () {
+   
+    $('.gzhkunag1').fadeIn("slow")
+})
+$('.gzherm1').mouseleave(function () {
+
+    $('.gzhkunag1').hide()
+})
+$('.yuyanqiehuan1').mouseenter(function () {
+    
+    $('.xuanyy').fadeIn("slow")
+})
+$('.yuyanqiehuan1').mouseleave(function () {
+   
+    $('.xuanyy').hide()
+})
+$(window).scroll(function () {
+    $('.tabs-box').hide()
+    if ($(this).scrollTop() > 0) {
+        $('.head').attr("class",'head1')
+        $('.sbox').mouseover(function () {
+        $('.head').attr("class",'head1')
+        })
+
+    } else {
+        $('.head1').attr("class",'head')
+    
+        $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+           
+
+        })
+
+    }
+})
+
+
+   $(window).scroll(function () {
+        if ($(this).scrollTop() > 769) {
+
+
+            $('.rightnav').show()
+
+        } else {
+            $('.rightnav').hide()
+
+        }
+    })
+
+  $(".rvan5").click(function () {
+        $("body,html").animate({
+            scrollTop: 0
+        }, 300)
+    });
+    $('.rvan5').mousemove(function () {
+        
+$('.rvan5').css('color', '#C8C8C8')
+    })
+
+    $('.rvan5').mouseout(function () {
+        
+        $('.rvan5').css('color', 'black')
+    })
+    $('.rvan4').mousemove(function () {
+        
+        $('.dianhua').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan4').mouseout(function () {
+        
+        $('.dianhua').hide()
+    })
+    $('.rvan3').mousemove(function () {
+        
+        $('.douyin').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan3').mouseout(function () {
+        
+        $('.douyin').hide()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mousemove(function () {
+        
+        $('.ckwxewm').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mouseout(function () {
+        
+        $('.ckwxewm').hide()
+
+    })
+
+    $('.rvan1').mousemove(function () {
+        
+
+        $('.lxbg').show()
+    })
+    $('.rvan1').mouseout(function () {
+        
+        // $('.lxbg').hide()
+    })
+    $('.gbzx').click(function () {
+        $('.lxbg').hide()
+    })
+
+// pcfoot
+
+$('.mnav').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.mbjj').fadeIn();
+
+    } else {
+        $('.mbjj').fadeOut();
+    }
+});
+    $(document).ready(function(){
+  $('.tabs-box img').wrap('<div class="timgs"></div>');
+});
+ $('.ckmim img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#iptpwd').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#iptpwd').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.ckmim1 img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#ipt_pwd2').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#ipt_pwd2').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.closecard').click(function () {
+            $('.loginbox').hide()
+        })
+        $('.loginin').click(function () {
+            $('.loginbox').show()
+            $('.logincard').show()
+            $('.registercard').hide()
+        })
+        $('.registerin').click(function () {
+            $('.logincard').hide()
+            $('.registercard').show()
+        })
+        $('.waytologin').click(function () {
+            $(this).toggleClass('logbyyzm');
+            if ($(this).hasClass('logbyyzm')) {
+                $(this).html('我要用密码登录')
+               // $('.loiway input').attr("placeholder", "短信验证码")
+               $('.getyzm').attr("style", "display:block;")
+
+               $('#ipt_code').show()
+               $('#iptpwd').hide()
+                $('.ckmim').hide()
+               $('.loginwa1').hide()
+               $('.loginwa2').show()
+            } else {
+                $(this).html('我要用验证码登录')
+                //$('.loiway input').attr("placeholder", "密码")
+                $('.getyzm').hide()
+                $('.ckmim').show()
+                 $('#ipt_code').hide()
+               $('#iptpwd').show()
+
+               $('.loginwa1').show()
+               $('.loginwa2').hide()
+            }
+        })
+
+        const counterUp = window.counterUp.default
+        const callback = entries => {
+            entries.forEach(entry => {
+                const el = entry.target
+                if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+                    counterUp(el, {
+                        duration: 500,
+                        delay: 10,
+                    })
+                    el.classList.add('is-visible')
+                } else {
+                    el.classList.remove('is-visible')
+                }
+            })
+        }
+        const IO = new IntersectionObserver(callback, {
+            threshold: 1
+        })
+        const els = document.querySelectorAll('.counters')
+        els.forEach((el) => { IO.observe(el) })
+
+    </script>
+
+    <script src="/static/js/new.js"></script>
+    
+    
+
+{% include "_footer.html" %}
+</body>
+</html>

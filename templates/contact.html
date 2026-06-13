@@ -1,0 +1,1225 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+{% include "_head.html" %}
+<body>
+
+<div id="fullscreen" style="display: none;">
+        <div class="mmclose"></div>
+        <img id="fullscreen-image" src="" alt="Fullscreen Image">
+    </div>
+
+    <script>
+        var wind = $(window).width()
+        $(document).ready(function () {
+            if (wind <= 750) {
+                $('.fdimg').click(function () {
+                    $('#fullscreen').show();
+                    $('#fullscreen-image').attr('src', $(this).attr('src'));
+                });
+
+                $('#fullscreen').click(function () {
+                    $(this).hide();
+                });
+            }
+
+            var morejt = `
+        <svg width="17" height="15" viewBox="0 0 17 15" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16.7071 8.20711C17.0976 7.81658 17.0976 7.18342 16.7071 6.79289L10.3431 0.428932C9.95262 0.0384078 9.31946 0.0384078 8.92893 0.428932C8.53841 0.819457 8.53841 1.45262 8.92893 1.84315L14.5858 7.5L8.92893 13.1569C8.53841 13.5474 8.53841 14.1805 8.92893 14.5711C9.31946 14.9616 9.95262 14.9616 10.3431 14.5711L16.7071 8.20711ZM0 8.5H16V6.5H0V8.5Z" />
+                    </svg>
+        `
+
+        $('.yn-more .i').append(morejt)
+        });
+    </script>
+
+    <!-- pc头部 -->
+    {% include "_header.html" %}
+    {% include "_mobile_header.html" %}
+    </script>
+
+
+    <div class="sbox" mid="1" strid="89" showtype="53">
+        <div class="mnav1">
+           <div class="mnav">
+                <span>
+                 关于我们
+                   </span>
+                   <ul class="mbjj"><li class=""><div class="arrow-right"></div><a class="" href="/about#about" target="_self">商会简介</a></li><li class=""><div class="arrow-right"></div><a class="" href="/about#zc" target="_self">会长致辞</a></li><li class=""><div class="arrow-right"></div><a class="" href="/about#jg" target="_self">组织架构</a></li><li class=""><div class="arrow-right"></div><a class="" href="/about#zhzc" target="_self">商会章程</a></li><li class="active"><div class="arrow-right"></div><a class="current" href="" target="_self">联系我们</a></li></ul>
+                   <div class="mnavicon">
+
+                   </div>
+                <!-- <img  src="/images/xaijiantou.png" alt=""> -->
+            </div>
+        </div>
+
+        <div class="msban dytoptu">
+        <div id="ContentPlaceHolder1_pnl_banner">
+
+            <img class="isdisimg" src="{{ settings.get('contact_banner', '/static/image/newsBg.jpg') }}">
+            <video class="isdisvideo" src="" loop="loop" muted="muted" preload="auto" autoplay="" playsinline="" -webkit-playsinline="" class="myVid3" controlslist="nodownload" style="width: 100%;"></video>
+
+            <div class="ttxxtt">
+                <div class="text2 wow fadeInUp" data-wow-duration="0.4s" data-wow-delay="0.4s">{{ settings.get('contact_title', '联系我们') }}</div>
+                <div class="text22 wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.6s">{{ settings.get('contact_subtitle', '如有任何问题或合作意向,欢迎与我们联系') }}</div>
+
+            </div>
+
+            <div class="shinav">
+                <a class="li " href="/about#about" target="_self">商会简介</a><a class="li " href="/about#zc" target="_self">会长致辞</a><a class="li " href="/about#jg" target="_self">组织架构</a><a class="li " href="/about#zhzc" target="_self">商会章程</a><a class="li current" href="" target="_self">联系我们</a>
+            </div>
+            <a class="tiaodong"></a>
+
+</div>
+
+        </div>
+
+
+        <script>
+            var isdyws = new Swiper('.isdyws',{
+                autoplay: true,
+                loop:true,
+                pagination: {
+                el: '.swiper-pagination',
+                clickable:true,
+                },
+                navigation: {
+                  nextEl: '.swiper-button-next',
+                  prevEl: '.swiper-button-prev',
+                },
+            })
+
+            $('.msban .next').click(function() {
+                $('html, body').animate({
+                    scrollTop: $(window).height() - $("#header11").height() + 5
+                }, 600); // 600 毫秒的动画时间
+            });
+        </script>
+
+
+        <div class="toOther">
+            <div class="left">
+                <div class="presentPage">
+                    关于我们
+                </div>
+                <a href="/">首页</a><span class="spans">·</span><a href="">
+                    关于我们</a>
+            </div>
+            <!-- 锚记导航 -->
+            <div class="right">
+              <a class="li " href="/about#about" target="_self">商会简介</a><a class="li " href="/about#zc" target="_self">会长致辞</a><a class="li " href="/about#jg" target="_self">组织架构</a><a class="li " href="/about#zhzc" target="_self">商会章程</a><a class="li current" href="" target="_self">联系我们</a>
+            </div>
+        </div>
+
+
+
+        <div id="ContentPlaceHolder1_pnl_tmenu">
+
+            <span id="ContentPlaceHolder1_lab_tmenu"></span>
+            <div class="me3" style="position: relative;">
+
+                <div class="mu3b"></div>
+
+            </div>
+
+</div>
+
+        <script>
+
+            if($('.me3 ul').length>0) {
+                $('.htit').show()
+                $('.sbox').addClass('sbox3')
+            }else {
+                $('.me3').hide()
+            }
+
+
+
+            let totalWidth = 0;
+            $($('.sTh .container ul')).children().each(function() {
+                totalWidth += $(this).outerWidth(true);
+            });
+            if(totalWidth<= $('.sTh .container').width()) {
+                $('.mu3b').addClass('noscroll')
+            }
+
+        </script>
+
+
+
+
+
+
+
+
+
+
+
+        <div id="ContentPlaceHolder1_pnl_contact2">
+
+            <div class="content2">
+                <div class="baseTitle">
+                    联系我们
+                </div>
+
+
+                <div class="lianxi">
+                    <div class="container">
+                        <ul class="lxList">
+
+                                    <li>
+                                        <div class="lxImg wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+                                            <img src="/static/picture/lx1.png">
+                                        </div>
+                                        <h3 class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.4s">
+                                            地址</h3>
+                                        <h5 class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.6s">
+                                            Menara Prima Lantai 10 unit F-G   Jl.DR.Ide Anak Agung Gde Agung Blok 6.2 , Kawasan Mega Kuningan,Jakarta 12950
+                                        </h5>
+                                    </li>
+                                    <li>
+                                        <div class="lxImg wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+                                            <img src="/static/picture/lx2.png">
+                                        </div>
+                                        <h3 class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.4s">
+                                            电话</h3>
+                                        <h5 class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.6s">
+                                            <a href="tel:(+856) 2097668276 ">
+                                                (+856) 2097668276 </a>
+                                        </h5>
+                                    </li>
+                                    <li class="xfbss" style="display: none;">
+                                        <div class="lxImg wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+                                            <img src="/static/picture/lx3.png">
+                                        </div>
+                                        <h3 class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.4s">
+                                            网址</h3>
+                                        <h5 class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.6s">
+                                            <a href="/" target="_blank">
+                                                http://www.chinachamber.co/</a>
+                                        </h5>
+                                    </li>
+                                    <li class="xfbss">
+                                        <div class="lxImg wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+                                            <img src="/static/picture/lx4.png">
+                                        </div>
+                                        <h3 class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.4s">
+                                            邮箱</h3>
+                                        <h5 class="wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.6s">
+                                            <a href="mailto:lccc@lccc.la">
+                                                lccc@lccc.la</a>
+                                        </h5>
+                                    </li>
+
+                        </ul>
+                    </div>
+                </div>
+
+                </div>
+                <!--Mobile样式-->
+                <div class="mblianxi">
+
+                          <ul class="lxList">
+                                <li style="width: 100%;">
+                                    <div class="lxImg">
+                                        <img src="/static/picture/lx1.png">
+                                    </div>
+                                    <h3>
+                                        地址</h3>
+                                    <h5 style="width: 80%;margin: 0 auto;">
+                                        Menara Prima Lantai 10 unit F-G   Jl.DR.Ide Anak Agung Gde Agung Blok 6.2 , Kawasan Mega Kuningan,Jakarta 12950
+                                    </h5>
+                                </li>
+                                <li>
+                                    <div class="lxImg">
+                                        <img src="/static/picture/lx2.png">
+                                    </div>
+                                    <h3>
+                                        电话</h3>
+                                    <h5>
+                                        <a href="tel:(+856) 2097668276 ">
+                                            (+856) 2097668276 </a>
+                                    </h5>
+                                </li>
+                                <!--
+                                <li class="xfbss">
+                                    <div class="lxImg">
+                                        <img src="/images/lx3.png" />
+                                    </div>
+                                    <h3>
+                                        网址</h3>
+                                    <h5>
+                                        <a href="http://www.chinachamber.co/" target="_blank">
+                                            http://www.chinachamber.co/</a>
+                                    </h5>
+                                </li>
+                                -->
+                                <li class="xfbss">
+                                    <div class="lxImg">
+                                        <img src="/static/picture/lx4.png">
+                                    </div>
+                                    <h3>
+                                        邮箱</h3>
+                                    <h5>
+                                        <a href="mailto:lccc@lccc.la">
+                                            lccc@lccc.la</a>
+                                    </h5>
+                                </li>
+                          </ul>
+
+
+
+                </div>
+                <div class="liuyan" id="fk">
+                    <div class="container fk2">
+                        <h2 style="
+                        margin-bottom: 0.6rem;
+                    ">
+                            在线反馈</h2>
+                        <form id="contactForm" class="lyForm">
+                            <div class="lyc clearfix">
+                                <div class="lyLeft fl clearfix">
+                                    <label class="fl wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+                                        姓名<span>*</span>
+                                    </label>
+                                    <input id="fname2" type="text" name="" class="fl" value="">
+                                </div>
+                                <div class="lyLeft fr clearfix wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+                                    <label class="fl">
+                                       邮箱
+                                    </label>
+                                    <input id="femail2" type="text" name="" class="fl" value="">
+                                </div>
+                            </div>
+                            <div class="lyTxt clearfix wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+                                <label class="fl mobcphone">
+                                    联系电话<span>*</span>
+                                </label>
+                                <input id="fphone2" type="text" name="" class="fl" value="">
+                            </div>
+                            <div class="lycontent wow fadeInUp" data-wow-duration="0.6s" data-wow-delay="0.2s">
+                                <h5>
+                                    反馈内容
+                                </h5>
+                                <textarea id="fcontent2" placeholder="请输入反馈内容,内容不超过200字"></textarea>
+                            </div>
+                            <button type="submit" id="submitBtn" style="background:#CE1127;color:#fff;border:none;padding:8px 30px;border-radius:4px;font-size:15px;cursor:pointer;">确认发送</button>
+                            <span id="formMsg" style="margin-left:10px;font-size:14px;color:#CE1127;"></span>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <script type="text/javascript">
+
+          function ChangeDiv(divId, zDivCount) {
+            for (i = 1; i <= zDivCount; i++) {
+                document.getElementById("a_" + i).style.display = "none";
+                $("#b_" + i).removeClass("current");
+            }
+            document.getElementById("a_" + divId).style.display = "block";
+            $("#b_" + divId).addClass("current");
+        }
+    var mid = "1"
+            var strid = "89";
+            var showType = "53"
+            var typeName = "联系我们"
+            var wind = $(window).width()
+            var sp = ""
+            var isdimg = "/App/images/56832503141613301106.jpg"
+
+
+
+            $(function() {
+
+            var mid = "1"
+            var strid = "89";
+            var showType = "53"
+            var typeName = "联系我们"
+            var sp = ""
+            var wind = $(window).width()
+            if(mid==7&&strid==26){
+
+            }
+            if(mid==7&&strid==29){
+                $('.baseTitle').hide()
+            }
+
+            if (mid != null && mid != "") {
+                document.getElementById('menu' + mid).className = "current";
+            }
+
+
+
+
+            })
+
+
+
+
+            console.log(mid,"mid");
+            console.log(strid,"strid");
+            console.log(showType,"showType",typeName);
+            console.log(1111);
+            console.log("视频",sp)
+
+
+         if(mid==31){
+
+         }
+
+
+            if(showType == 77) {
+                $('.arrow-right1').attr('style','display:block;')
+            }else {
+                $('.arrow-right1').attr('style','display:none;')
+            }
+
+            if(showType == 71) {
+                $('.baseTitle').hide()
+            }
+            if(showType == 63) {
+                $('.companyjj').css('background','#F5F7F9')
+            }
+            if(showType == 778) {
+                $('.companyjj').removeClass('companyjj')
+                $(".baseTitle").hide()
+            }
+            if(wind > 750 ) {
+                console.log("ppcc")
+
+                if(showType == 82 || showType == 844 || showType == 53|| showType == 84) {
+                    $('.baseTitle').hide()
+                }
+            }else {
+
+                if(showType == 82 || showType == 844 || showType == 53|| showType == 84) {
+                    $('.baseTitle').show()
+                }
+
+                if(showType == 1) {
+                    $('.pcdy').show()
+                }
+                if(showType == 21) {
+                $('.baseTitle').hide()
+                $('.companyjj').css({"padding-top":"0"})
+            }
+            }
+
+
+
+            if(showType == 65 || showType == 66|| showType == 667) {
+                $('.companyjj').hide()
+            }
+
+            if(showType == 75) {
+                $('.thelist').attr('class','ImgList2 clearfix list thelist')
+            }
+
+            if(showType == 76) {
+                $('.thelist').attr('class','logoList clearfix list thelist')
+            }
+
+            if(showType == 77) {
+                $('.thelist').attr('class','clearfix list thelist')
+                $('.lb-4').addClass('hjlist')
+            }
+
+            if(showType == 556) {
+                $('.msban').addClass('lx5bannertext')
+            }
+
+            if(showType == 1) {
+                $('.companyjj').addClass('pageNormal')
+            }
+            if(showType == 778) {
+                $('.sTh').hide()
+                $("#ContentPlaceHolder1_pnl_fy").hide()
+            }
+
+
+            if (mid != null && mid != "") {
+                document.getElementById('menu' + mid).className = "current";
+            }
+
+           console.log("三级菜单长度",$(".sTh ul li").size())
+           if($(".sTh ul li").size()>0) {
+
+               $('.baseTitle').hide()
+                $('.companyjj').css({"padding-top":"0"})
+           }else {
+
+               if(wind > 750) {
+
+               }
+           }
+
+
+           if(sp != '') {
+               $('.isdisvideo').css('display','block')
+               console.log('显示视频')
+           }else {
+               $('.isdisvideo').css('display','none')
+               console.log('隐藏视频')
+           }
+
+            if($('.fy-con').children().length <= 0) {
+                $('.fy').css('margin','0')
+          }
+
+          var teams = new Swiper('.teams', {
+            slidesPerView: 4,
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-teams',
+                clickable: true,
+            },
+            breakpoints: {
+                320: {
+                    slidesPerView: 2,
+                    spaceBetween:20,
+                },
+                751: {
+                    slidesPerView: 4,
+                }
+            }
+        })
+
+
+        var hzs = new Swiper(".hzs", {
+            loop: true,
+            slidesPerView: 5,
+            autoplay: true,
+            spaceBetween: 25,
+            // slidesPerGroup: 5,
+            pagination: {
+                el: '.swiper-pagination-hzs',
+                clickable: true,
+            },
+        });
+
+        var mbhzs = new Swiper(".mbhzs", {
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-mbhz',
+                clickable: true,
+            },
+        });
+
+
+        var honors = new Swiper('.honors', {
+            loop: true,
+            slidesPerView: 4,
+            spaceBetween: 30,
+            autoplay: true,
+
+            pagination: {
+                el: '.swiper-pagination-honors',
+                clickable: true,
+            },
+        })
+
+        var mbhonors = new Swiper(".mbhonors", {
+            loop: true,
+            autoplay: true,
+            pagination: {
+                el: '.swiper-pagination-mbhonors',
+                clickable: true,
+            },
+        });
+
+        var swiper = new Swiper(".dsjcen .myyratswiper", {
+            autoplay:true,
+        breakpoints: {
+ 320:{
+  slidesPerView: 1,
+      spaceBetween: 10,
+ },
+    750:{
+        spaceBetween: 10,
+    slidesPerView: 4,
+ }
+  },
+        spaceBetween: 30,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+
+        if($('.content').find('dy2').length>0 || $('.content1').find('dy2').length>0) {
+            $('.content').css({
+                'margin':'0',
+                'padding':'0',
+            })
+            $('.content1').css({
+                'margin':'0',
+                'padding':'0',
+            })
+        }
+
+
+
+        </script>
+        <script type="text/javascript">
+            $(function () {
+
+// $('.mbjj li:first a').before('<div class="arrow-right"></div>')
+// $('.mbjj li:first a').css('padding-left','.25rem')
+
+var mid = "1"
+            var strid = "89";
+
+            if(mid==31&&strid==35){
+
+            }
+            if(mid==3){
+            $('#ContentPlaceHolder1_pnl_tmenu').show()
+         }
+                var var_mid = "/App/images/56832503141613301106.jpg";
+                if (var_mid != "/App/images/default.png") {
+                    $("#img_banner").attr("src", var_mid);
+                } else {
+                    $("#img_banner").attr("src", "/images/nybanner2.jpg");
+                }
+
+                if(mid==7 && strid==29){
+                    $('.gotoass ').css('display','flex')                }
+
+// console.log(var_mid,'var_mid');
+                $('.header').css('position', 'absolute');
+
+                //获取滚动条高度
+                $(window).scroll(function () {
+                    var wintop = $(window).scrollTop();
+                    if (wintop > 115) {
+                        $('.tTh').css({
+                            'width': '100%',
+                            'background': '#fff',
+                            'z-index': '999',
+                            'position': 'fixed',
+                            'top': '0',
+                            'left': '0'
+                        });
+                    } else {
+                        $('.tTh').css({
+                            'width': '100%',
+                            'background': '#fff',
+                            'position': 'inherit',
+                            'top': 'inherit',
+                            'left': 'inherit'
+                        });
+                    }
+                });
+
+
+
+            });
+        </script>
+
+
+
+        <script type="text/javascript">
+            wow = new WOW({
+                boxClass: 'wow',
+                animateClass: 'animated',
+                offset: 0
+            })
+            wow.init();
+        </script>
+
+
+<script>
+    var navbarContainer = document.querySelector('.sTh');
+   var arrowLeft = document.querySelector('.arrow-left');
+   var arrowRight = document.querySelector('.arrow-right1');
+   var navbarWrapper = document.querySelector('.container');
+   var navbar = document.querySelector('.sTh .container ul');
+   var navItems = document.querySelectorAll('.sTh .container ul li');
+   arrowLeft.addEventListener('click', function () {
+navbarWrapper.scrollBy({
+   left: -100,
+   behavior: 'smooth'
+});
+});
+
+arrowRight.addEventListener('click', function () {
+navbarWrapper.scrollBy({
+   left: 100,
+   behavior: 'smooth'
+});
+});
+
+navbarWrapper ? navbarWrapper.addEventListener('scroll', handleScroll) : '';
+window.addEventListener('resize', handleScroll);
+
+function handleScroll() {
+const scrollLeft = navbarWrapper.scrollLeft;
+const scrollWidth = navbarWrapper.scrollWidth;
+const clientWidth = navbarWrapper.clientWidth;
+
+if (scrollLeft === 0) {
+   arrowLeft.classList.add('hidden');
+} else {
+   arrowLeft.classList.remove('hidden');
+}
+
+if (scrollLeft + clientWidth >= scrollWidth-30) {
+   arrowRight.classList.add('hidden');
+} else {
+   arrowRight.classList.remove('hidden');
+}
+}
+
+handleScroll();
+
+navItems.forEach(function (item) {
+item.addEventListener('click', function (e) {
+   e.preventDefault();
+
+   // 计算当前项相对于导航栏左侧的距离
+   var currentItemOffsetLeft = item.offsetLeft - navbar.offsetLeft;
+   var currentItemMiddlePosition = currentItemOffsetLeft + item.offsetWidth / 2;
+
+   navbarWrapper.scroll({
+       left: currentItemMiddlePosition - navbarWrapper.offsetWidth / 2,
+       behavior: 'smooth'
+   });
+});
+});
+
+
+$('.sTh ul li a').click(function(){
+    console.log($(this).attr('href'));
+
+    window.location.href = $(this).attr('href')
+})
+
+
+
+</script>
+
+   <script src="/static/js/jweixin-1.6.0.js"></script>
+    <script>
+        wx.config({
+            debug: false,
+            appId: '',
+            timestamp: '',
+            nonceStr: '',
+            signature: '',
+            jsApiList: [
+           'updateAppMessageShareData', 'updateTimelineShareData'
+            ]
+        });
+        wx.ready(function () {
+
+            wx.updateAppMessageShareData({
+                title: '联系我们' - '网站',
+                desc: "网站",
+                link: 'http://yinni1.lmyingxiao.cn/ContactUs.html',
+                imgUrl: 'http://yinni1.lmyingxiao.cn/App/images/15542401230927587524.png',
+                success: function () {
+                    // 设置成功
+                }
+            })
+            wx.updateTimelineShareData({
+                title: '联系我们' - '网站',
+                link: 'http://yinni1.lmyingxiao.cn/ContactUs.html',
+                imgUrl: 'http://yinni1.lmyingxiao.cn/App/images/15542401230927587524.png',
+                success: function () {
+                    // 设置成功
+                }
+            })
+        });
+
+    </script>
+
+     <style type="text/css">
+                #bannermap
+                {
+                    top: 0;
+                     width: 19.03rem;
+                    height: 100vh;
+                    filter: brightness(0.5);
+                     overflow:hidden;
+                     left: 0;
+                }
+                #bannermap img{
+                    max-height: none;
+                    animation:none;
+                    width: auto;
+                    max-width: none;
+                }
+            </style>
+
+
+
+
+
+
+    <div id="pnl_xuanfu">
+
+
+</div>
+    <!-- 登录 -->
+
+
+
+    <!-- 手机foot -->
+    <div class="mfooter">
+        <ul>
+            <li><a>
+                关于我们</a></li>
+            <li><a>
+                商会动态</a></li>
+            <li><a>
+                商会成员</a></li>
+            <li><a>
+                </a></li>
+            <li><a>
+                </a></li>
+        </ul>
+        <p>
+            Copyright © 2023 TCL中环新能源科技股份有限公司版权所有
+            <br>
+            <a>津ICP备05006862号</a>
+            <br>
+            <a class="loginin">登录</a></p>
+
+          </div>
+
+           <script>
+
+           $(function() {
+               if($('.fixfooter li').length == 2) {
+                   $('.fixfooter').addClass('fix-2')
+                   $('.mfooter').addClass('fix-2p')
+               }
+               if($('.fixfooter li').length == 3) {
+                   $('.fixfooter').addClass('fix-3')
+                    $('.mfooter').addClass('fix-3p')
+               }
+               if($('.fixfooter li').length == 4) {
+                   $('.fixfooter').addClass('fix-4')
+                    $('.mfooter').addClass('fix-4p')
+               }
+           })
+
+
+           </script>
+    <!--footer-->
+
+    <script>
+
+
+           var flag1=false
+
+   $('.search11').click(function(){
+     $(this).toggleClass('cur');
+      if ($(this).hasClass('cur')) {
+        $('.search11').attr('src', '/static/picture/delte.png')
+            $('.inputs').fadeIn();
+
+    } else {
+       $('.inputs').fadeOut();
+     $('.search11').attr('src', '/static/picture/search (1).png')
+
+    }
+
+        })
+
+$('.caidan').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.droplist').fadeIn();
+ $('.caidan').attr('src', '/static/picture/delte.png')
+
+    } else {
+        $('.droplist').fadeOut();
+     $('.caidan').attr('src', '/static/picture/muen.png')
+
+    }
+});
+$('.droplist').on('click', 'li>a', function (e) {
+    var li = $(this).parent('li');
+
+    if (li.find('ul').length > 0) {
+        li.siblings().find('ul').hide();
+        li.siblings().children('a').removeClass('current');
+        $(this).toggleClass('current');
+        li.find('ul').stop(true, true).slideToggle();
+        e.preventDefault();
+    }
+})
+
+        var tids;
+        var flag = false;
+
+$('.headtab>li').hover(function() {
+     clearTimeout(tids)
+    tids = setTimeout(()=>{
+           $(this).find('.tabs-box').stop().slideDown()
+    },100)
+},function() {
+    clearTimeout(tids)
+    $('.tabs-box').hide()
+})
+
+        var wind = $(window).width()
+
+        if(wind>750) {
+            $('.headsuper .rig .imgbox').hover(function () {
+                $(this).find('.xlsbox').stop().fadeIn(500)
+            }, function () {
+                $(this).find('.xlsbox').stop().hide()
+            })
+        } else {
+            $('.headsuper .rig .imgbox').click(function() {
+                $(this).find('.xlsbox').stop().toggle()
+            })
+        }
+
+
+        $('.ynfp1 .imgbox').hover(function () {
+            $(this).find('.xlsbox').stop().fadeIn(500)
+        }, function () {
+            $(this).find('.xlsbox').stop().hide()
+        })
+
+
+        if(wind>750) {
+            $('.toLinks').hover(function () {
+                $(this).find('.linksSelect').stop().slideDown()
+                $('.linksxzk').addClass('on')
+            }, function () {
+                $(this).find('.linksSelect').stop().hide()
+                $('.linksxzk').removeClass('on')
+            })
+        } else {
+            $('.toLinks').click(function() {
+                $(this).find('.linksSelect').stop().toggle()
+                $('.linksxzk').toggleClass('on')
+            })
+        }
+
+
+
+
+$('.sbox').mouseover(function(){
+
+    $('.tabs-box').hide()
+
+})
+$('.searchicon').click(function () {
+    flag = !flag
+    console.log(flag);
+    if (flag) {
+          $('.searchicons').attr('src', '/static/picture/del.png')
+        $('.searchicon').attr('src', '/static/picture/del.png')
+        $('.headtab').hide()
+        $('.headtab1').show()
+
+
+    } else {
+         $('.searchicons').attr('src', '/images/search(1).png')
+        $('.searchicon').attr('src', '/images/search(2).png')
+        $('.headtab1').hide()
+        $('.headtab').show()
+
+
+    }
+
+})
+       $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+
+        })
+
+$('.gzherm1').mouseenter(function () {
+
+    $('.gzhkunag1').fadeIn("slow")
+})
+$('.gzherm1').mouseleave(function () {
+
+    $('.gzhkunag1').hide()
+})
+$('.yuyanqiehuan1').mouseenter(function () {
+
+    $('.xuanyy').fadeIn("slow")
+})
+$('.yuyanqiehuan1').mouseleave(function () {
+
+    $('.xuanyy').hide()
+})
+$(window).scroll(function () {
+    $('.tabs-box').hide()
+    if ($(this).scrollTop() > 0) {
+        $('.head').attr("class",'head1')
+        $('.sbox').mouseover(function () {
+        $('.head').attr("class",'head1')
+        })
+
+    } else {
+        $('.head1').attr("class",'head')
+
+        $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+
+
+        })
+
+    }
+})
+
+
+   $(window).scroll(function () {
+        if ($(this).scrollTop() > 769) {
+
+
+            $('.rightnav').show()
+
+        } else {
+            $('.rightnav').hide()
+
+        }
+    })
+
+  $(".rvan5").click(function () {
+        $("body,html").animate({
+            scrollTop: 0
+        }, 300)
+    });
+    $('.rvan5').mousemove(function () {
+
+$('.rvan5').css('color', '#C8C8C8')
+    })
+
+    $('.rvan5').mouseout(function () {
+
+        $('.rvan5').css('color', 'black')
+    })
+    $('.rvan4').mousemove(function () {
+
+        $('.dianhua').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan4').mouseout(function () {
+
+        $('.dianhua').hide()
+    })
+    $('.rvan3').mousemove(function () {
+
+        $('.douyin').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan3').mouseout(function () {
+
+        $('.douyin').hide()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mousemove(function () {
+
+        $('.ckwxewm').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mouseout(function () {
+
+        $('.ckwxewm').hide()
+
+    })
+
+    $('.rvan1').mousemove(function () {
+
+
+        $('.lxbg').show()
+    })
+    $('.rvan1').mouseout(function () {
+
+        // $('.lxbg').hide()
+    })
+    $('.gbzx').click(function () {
+        $('.lxbg').hide()
+    })
+
+// pcfoot
+
+$('.mnav').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.mbjj').fadeIn();
+
+    } else {
+        $('.mbjj').fadeOut();
+    }
+});
+    $(document).ready(function(){
+  $('.tabs-box img').wrap('<div class="timgs"></div>');
+});
+ $('.ckmim img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#iptpwd').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#iptpwd').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.ckmim1 img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#ipt_pwd2').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#ipt_pwd2').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.closecard').click(function () {
+            $('.loginbox').hide()
+        })
+        $('.loginin').click(function () {
+            $('.loginbox').show()
+            $('.logincard').show()
+            $('.registercard').hide()
+        })
+        $('.registerin').click(function () {
+            $('.logincard').hide()
+            $('.registercard').show()
+        })
+        $('.waytologin').click(function () {
+            $(this).toggleClass('logbyyzm');
+            if ($(this).hasClass('logbyyzm')) {
+                $(this).html('我要用密码登录')
+               // $('.loiway input').attr("placeholder", "短信验证码")
+               $('.getyzm').attr("style", "display:block;")
+
+               $('#ipt_code').show()
+               $('#iptpwd').hide()
+                $('.ckmim').hide()
+               $('.loginwa1').hide()
+               $('.loginwa2').show()
+            } else {
+                $(this).html('我要用验证码登录')
+                //$('.loiway input').attr("placeholder", "密码")
+                $('.getyzm').hide()
+                $('.ckmim').show()
+                 $('#ipt_code').hide()
+               $('#iptpwd').show()
+
+               $('.loginwa1').show()
+               $('.loginwa2').hide()
+            }
+        })
+
+        const counterUp = window.counterUp.default
+        const callback = entries => {
+            entries.forEach(entry => {
+                const el = entry.target
+                if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+                    counterUp(el, {
+                        duration: 500,
+                        delay: 10,
+                    })
+                    el.classList.add('is-visible')
+                } else {
+                    el.classList.remove('is-visible')
+                }
+            })
+        }
+        const IO = new IntersectionObserver(callback, {
+            threshold: 1
+        })
+        const els = document.querySelectorAll('.counters')
+        els.forEach((el) => { IO.observe(el) })
+
+    </script>
+
+    <script src="/static/js/new.js"></script>
+
+
+
+{% include "_footer.html" %}
+
+    <script>
+        var contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                var msg = document.getElementById('formMsg');
+                if (!msg) return;
+                var name = document.getElementById('fname2');
+                var email = document.getElementById('femail2');
+                var phone = document.getElementById('fphone2');
+                var message = document.getElementById('fcontent2');
+                if (!name || !phone) { msg.textContent = '请填写必要信息'; return; }
+                msg.textContent = '提交中...';
+                try {
+                    var resp = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            name: name.value || '',
+                            email: email ? email.value : '',
+                            phone: phone.value || '',
+                            message: message ? message.value : ''
+                        })
+                    });
+                    var data = await resp.json();
+                    msg.textContent = data.msg;
+                    if (data.code === 0) {
+                        name.value = '';
+                        if (email) email.value = '';
+                        phone.value = '';
+                        if (message) message.value = '';
+                    }
+                } catch(e) {
+                    msg.textContent = '提交失败，请重试';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

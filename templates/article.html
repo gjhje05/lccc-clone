@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+{% include "_head.html" %}
+<body>
+    {% include "_header.html" %}
+    {% include "_mobile_header.html" %}
+
+        <!-- Sub page banner with background -->
+    <div class="dytoptu article-banner">
+        <img src="{{ settings.get('article_banner', '/static/image/newsBg.jpg') }}" alt="">
+        <div class="dyttxt">
+            <div class="h1">文章详情</div>
+        </div>
+    </div>
+
+    <div class="toOther">
+        <div class="left">
+            <a href="/">首页</a><span class="spans">·</span><a href="/category/{{ article.category_id }}">{% if article.category_id == 1 %}商会动态{% elif article.category_id == 2 %}经贸信息{% elif article.category_id == 4 %}老挝风情{% else %}新闻动态{% endif %}</a><span class="spans">·</span><a href="">{{ article.title[:30] }}</a>
+        </div>
+    </div>
+
+    <!-- Article detail content -->
+    <div class="detail2nr">
+        <div class="nwidth">
+            <div class="detail2tit">
+                <div class="title">{{ article.title }}</div>
+                <div class="time">
+                    <span>发布时间：{{ article.created_at[:10] }}</span>
+                    <span>浏览次数：{{ article.views }}</span>
+                </div>
+            </div>
+            <div class="detail2con">
+                {% if article.cover_image %}
+                <div class="detailr">
+                    <img src="{{ article.cover_image }}" alt="{{ article.title }}">
+                </div>
+                {% endif %}
+                <div class="detailcon">
+                    {{ article.content | safe }}
+                </div>
+            </div>
+            <div class="fanhui">
+                <a href="javascript:history.back()">← 返回列表</a>
+            </div>
+        </div>
+    </div>
+
+    {% include "_footer.html" %}
+    <script>
+        function toggleMenu() { document.getElementById('navMenu').classList.toggle('active'); }
+    </script>
+
+<script>
+var flag1 = false
+
+$('.search11').click(function() {
+    $(this).toggleClass('cur');
+    if ($(this).hasClass('cur')) {
+        $('.search11').attr('src', '/static/picture/delte.png')
+        $('.inputs').fadeIn();
+    } else {
+        $('.inputs').fadeOut();
+        $('.search11').attr('src', '/static/picture/search (1).png')
+    }
+})
+
+$('.caidan').click(function() {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.droplist').fadeIn();
+        $('.caidan').attr('src', '/static/picture/delte.png')
+    } else {
+        $('.droplist').fadeOut();
+        $('.caidan').attr('src', '/static/picture/muen.png')
+    }
+});
+
+$('.droplist').on('click', 'li>a', function(e) {
+    var li = $(this).parent('li');
+    if (li.find('ul').length > 0) {
+        li.siblings().find('ul').hide();
+        li.siblings().children('a').removeClass('current');
+        $(this).toggleClass('current');
+        li.find('ul').stop(true, true).slideToggle();
+        e.preventDefault();
+    }
+})
+</script>
+
+
+<script>
+$(function() {
+    var tids;
+    var flag = false;
+
+    $('.headtab>li').hover(function() {
+        clearTimeout(tids)
+        tids = setTimeout(() => {
+            $(this).find('.tabs-box').stop().slideDown()
+        }, 100)
+    }, function() {
+        clearTimeout(tids)
+        $('.tabs-box').hide()
+    })
+
+    var wind = $(window).width()
+
+    if (wind > 750) {
+        $('.headsuper .rig .imgbox').hover(function() {
+            $(this).find('.xlsbox').stop().fadeIn(500)
+        }, function() {
+            $(this).find('.xlsbox').stop().hide()
+        })
+    } else {
+        $('.headsuper .rig .imgbox').click(function() {
+            $(this).find('.xlsbox').stop().toggle()
+        })
+    }
+
+    if (wind > 750) {
+        $('.toLinks').hover(function() {
+            $(this).find('.linksSelect').stop().slideDown()
+            $('.linksxzk').addClass('on')
+        }, function() {
+            $(this).find('.linksSelect').stop().hide()
+            $('.linksxzk').removeClass('on')
+        })
+    } else {
+        $('.toLinks').click(function() {
+            $(this).find('.linksSelect').stop().toggle()
+            $('.linksxzk').toggleClass('on')
+        })
+    }
+})
+
+$('.sbox').mouseover(function() {
+    $('.tabs-box').hide()
+})
+
+$('.searchicon').click(function() {
+    flag = !flag
+    if (flag) {
+        $('.searchicons').attr('src', '/static/picture/del.png')
+        $('.searchicon').attr('src', '/static/picture/del.png')
+        $('.headtab').hide()
+        $('.headtab1').show()
+    } else {
+        $('.searchicons').attr('src', '/images/search(1).png')
+        $('.searchicon').attr('src', '/images/search(2).png')
+        $('.headtab1').hide()
+        $('.headtab').show()
+    }
+})
+
+$('.head').mouseover(function() {
+    $('.head').attr("class", 'head1')
+})
+
+$('.sbox').mouseover(function() {
+    $('.head1').attr("class", 'head')
+})
+
+$('.gzherm1').mouseenter(function() {
+    $('.gzhkunag1').fadeIn("slow")
+})
+$('.gzherm1').mouseleave(function() {
+    $('.gzhkunag1').hide()
+})
+
+$('.yuyanqiehuan1').mouseenter(function() {
+    $('.xuanyy').fadeIn("slow")
+})
+$('.yuyanqiehuan1').mouseleave(function() {
+    $('.xuanyy').hide()
+})
+
+$(window).scroll(function() {
+    $('.tabs-box').hide()
+    if ($(this).scrollTop() > 0) {
+        $('.head').attr("class", 'head1')
+        $('.sbox').mouseover(function() {
+            $('.head1').attr("class", 'head1')
+        })
+    } else {
+        $('.head1').attr("class", 'head')
+        $('.head').mouseover(function() {
+            $('.head').attr("class", 'head1')
+        })
+        $('.sbox').mouseover(function() {
+            $('.head1').attr("class", 'head')
+        })
+    }
+})
+
+$(window).scroll(function() {
+    if ($(this).scrollTop() > 769) {
+        $('.rightnav').show()
+    } else {
+        $('.rightnav').hide()
+    }
+})
+
+$(".rvan5").click(function() {
+    $("body,html").animate({ scrollTop: 0 }, 300)
+})
+$('.rvan5').mousemove(function() {
+    $('.rvan5').css('color', '#C8C8C8')
+})
+$('.rvan5').mouseout(function() {
+    $('.rvan5').css('color', 'black')
+})
+$('.rvan4').mousemove(function() {
+    $('.dianhua').show()
+    $('.lxbg').hide()
+})
+$('.rvan4').mouseout(function() {
+    $('.dianhua').hide()
+})
+$('.rvan3').mousemove(function() {
+    $('.douyin').show()
+    $('.lxbg').hide()
+})
+$('.rvan3').mouseout(function() {
+    $('.douyin').hide()
+    $('.lxbg').hide()
+})
+$('.rvan2').mousemove(function() {
+    $('.ckwxewm').show()
+    $('.lxbg').hide()
+})
+$('.rvan2').mouseout(function() {
+    $('.ckwxewm').hide()
+})
+$('.rvan1').mousemove(function() {
+    $('.lxbg').show()
+})
+$('.rvan1').mouseout(function() {
+    // $('.lxbg').hide()
+})
+$('.gbzx').click(function() {
+    $('.lxbg').hide()
+})
+
+$('.mnav').click(function() {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.mbjj').fadeIn();
+    } else {
+        $('.mbjj').fadeOut();
+    }
+})
+
+$(document).ready(function() {
+    $('.tabs-box img').wrap('<div class="timgs"></div>');
+})
+
+const counterUp = window.counterUp.default
+const callback = entries => {
+    entries.forEach(entry => {
+        const el = entry.target
+        if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+            counterUp(el, {
+                duration: 500,
+                delay: 10,
+            })
+            el.classList.add('is-visible')
+        } else {
+            el.classList.remove('is-visible')
+        }
+    })
+}
+const IO = new IntersectionObserver(callback, { threshold: 1 })
+const els = document.querySelectorAll('.counters')
+els.forEach((el) => { IO.observe(el) })
+</script>
+
+</body>
+</html>

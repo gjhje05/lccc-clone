@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2>📊 管理后台</h2><p>欢迎, {{ username }}</p></div>
+            <nav class="sidebar-nav">
+                <a href="/admin/dashboard" class="nav-item">📊 仪表盘</a>
+                <a href="/admin/articles" class="nav-item">📰 文章管理</a>
+                <a href="/admin/categories" class="nav-item">📁 分类管理</a>
+                <a href="/admin/members" class="nav-item">🏛️ 理事单位</a>
+                <a href="/admin/messages" class="nav-item">💬 留言管理</a>
+                <a href="/admin/settings" class="nav-item active">⚙️ 系统设置</a>
+                <a href="/admin/page-settings" class="nav-item">📄 页面内容设置</a>
+                <a href="/admin/banners" class="nav-item">🖼️ 轮播管理</a>
+                <a href="/admin/backup" class="nav-item">💾 数据备份</a>
+                <a href="#" class="nav-item" onclick="logout()">🚪 退出登录</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            
+            <form id="settingsForm" class="settings-form">
+                <div class="form-group"><label>网站名称 (中文)</label><input type="text" id="s_site_name"></div>
+                <div class="form-group"><label>网站名称 (老挝语)</label><input type="text" id="s_site_name_lo"></div>
+                <div class="form-group"><label>网站描述</label><textarea id="s_site_description" rows="2"></textarea></div>
+                <div class="form-group"><label>联系电话</label><input type="text" id="s_contact_phone"></div>
+                <div class="form-group"><label>联系邮箱</label><input type="email" id="s_contact_email"></div>
+                <div class="form-group"><label>地址</label><input type="text" id="s_contact_address"></div>
+                <div class="form-group"><label>版权信息</label><input type="text" id="s_footer_copyright"></div>
+                <div class="form-group"><label>商会成立年份</label><input type="text" id="s_site_founded_year"></div>
+                <div class="form-group"><label>理事单位数</label><input type="text" id="s_site_member_count"></div>
+                <div class="form-group"><label>有效会员单位数</label><input type="text" id="s_site_member_units"></div>
+                <div class="form-group"><label>行业分会数</label><input type="text" id="s_site_industry_count"></div>
+                <div class="form-group"><label>商会简介</label><textarea id="s_site_intro" rows="4"></textarea></div>
+                <hr>
+                <h3>修改密码</h3>
+                <div class="form-group"><label>旧密码</label><input type="password" id="oldPwd" placeholder="留空则不修改"></div>
+                <div class="form-group"><label>新密码</label><input type="password" id="newPwd" placeholder="至少6位"></div>
+                <button type="submit" class="btn btn-primary">保存设置</button>
+                <span id="saveMsg" style="margin-left: 10px;"></span>
+            </form>
+        </main>
+    </div>
+    <script>
+        async function logout() { await fetch('/api/auth/logout', {method:'POST'}); window.location.href='/admin/login'; }
+
+        async function loadSettings() {
+            const resp = await fetch('/api/settings');
+            const data = await resp.json();
+            if (data.code !== 0) return;
+            const s = data.data;
+            const map = {
+                's_site_name': 'site_name',
+                's_site_name_lo': 'site_name_lo',
+                's_site_description': 'site_description',
+                's_contact_phone': 'contact_phone',
+                's_contact_email': 'contact_email',
+                's_contact_address': 'contact_address',
+                's_footer_copyright': 'footer_copyright',
+                's_site_founded_year': 'site_founded_year',
+                's_site_member_count': 'site_member_count',
+                's_site_member_units': 'site_member_units',
+                's_site_industry_count': 'site_industry_count',
+                's_site_intro': 'site_intro',
+            };
+            for (const [elId, key] of Object.entries(map)) {
+                document.getElementById(elId).value = s[key] || '';
+            }
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('saveMsg');
+            msg.textContent = '保存中...';
+            const settings = {
+                site_name: document.getElementById('s_site_name').value,
+                site_name_lo: document.getElementById('s_site_name_lo').value,
+                site_description: document.getElementById('s_site_description').value,
+                contact_phone: document.getElementById('s_contact_phone').value,
+                contact_email: document.getElementById('s_contact_email').value,
+                contact_address: document.getElementById('s_contact_address').value,
+                footer_copyright: document.getElementById('s_footer_copyright').value,
+                site_founded_year: document.getElementById('s_site_founded_year').value,
+                site_member_count: document.getElementById('s_site_member_count').value,
+                site_member_units: document.getElementById('s_site_member_units').value,
+                site_industry_count: document.getElementById('s_site_industry_count').value,
+                site_intro: document.getElementById('s_site_intro').value,
+            };
+            let resp = await fetch('/api/settings', {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(settings)});
+            let data = await resp.json();
+
+            const oldPwd = document.getElementById('oldPwd').value;
+            const newPwd = document.getElementById('newPwd').value;
+            if (oldPwd && newPwd) {
+                resp = await fetch('/api/auth/change_password', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({old_password: oldPwd, new_password: newPwd})});
+                const pwdData = await resp.json();
+                msg.textContent = data.msg + ' | ' + pwdData.msg;
+            } else {
+                msg.textContent = data.msg;
+            }
+        });
+
+        loadSettings();
+    </script>
+</body>
+</html>

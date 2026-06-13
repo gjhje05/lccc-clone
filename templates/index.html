@@ -1,0 +1,797 @@
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+{% include "_head.html" %}
+<body>
+
+<div id="fullscreen" style="display: none;">
+        <div class="mmclose"></div>
+        <img id="fullscreen-image" src="" alt="Fullscreen Image">
+    </div>
+
+    <!-- 头部 -->
+{% include "_header.html" %}
+    {% include "_mobile_header.html" %}
+
+
+
+
+    <div class="sbox">
+        <div id="myContainer" class="myContainer">
+            <!-- banner轮播 start -->
+            <div class="banner pc">
+                <div class="swiper pcs">
+                    <div class="swiper-wrapper">
+                        {% for banner in banners %}
+                                 <div class="swiper-slide"><div class="item">  
+								 <img src="{{ banner.image_url }}"> 
+								 <div class="txt"> 
+								 <div class="tit newtit">{{ banner.title }}</div>
+								 <div class="desc newdesc">{{ banner.subtitle }}</div>
+								 <div class="desc" style="margin-top: 0;">
+								 <div class="bannera">
+								 <a href="{{ banner.link_url or '/contact' }}"><span class="spans">加入商会</span></a>
+								 <a href="{{ banner.link_url or '/contact' }}"><span class="spans">联系商会</span></a>
+								 </div>
+								 </div> 
+								 </div>  
+								 </div> 
+								 </div>
+                        {% endfor %}
+                        
+                    </div>
+                </div>
+
+                <div class="swiper-button-prev">
+                    <img src="/static/picture/ll.png">
+                </div>
+                <div class="swiper-button-next">
+                    <img src="/static/picture/rr.png">
+                </div>
+
+                <div class="swiper-pagination-c"></div>
+            </div>
+            <!-- banner轮播 end -->
+            <!-- 手机轮播 start -->
+            <div class="mbanner smob">
+                <div class="swiper mbs">
+                    <div class="swiper-wrapper">
+                        {% for banner in banners %}
+                                 <div class="swiper-slide">
+                                    <div class="item">  
+                                    <img src="{{ banner.image_url }}"> 
+                                    <div class="txt"> 
+                                        <div class="tit newtit" style="white-space: nowrap;">{{ banner.title }}</div>
+                                        <div class="desc newdesc">{{ banner.subtitle }}</div>
+                                        <div class="desc" style="margin-top: 0;">
+                                            <div class="bannera">
+                                                <a href="{{ banner.link_url or '/contact' }}"><span class="spans">加入商会</span></a>
+                                                <a href="{{ banner.link_url or '/contact' }}"><span class="spans">联系商会</span></a>
+                                            </div>
+                                        </div> 
+                                    </div>  
+                                    </div> 
+                                  </div>
+                        {% endfor %}
+  
+                    </div>
+                </div>
+                <div class="swiper-pagination-c"></div>
+                <div class="swiper-button-prev">
+                    <img src="/static/picture/ll.png">
+                </div>
+                <div class="swiper-button-next">
+                    <img src="/static/picture/rr.png">
+                </div>
+            </div>
+
+
+            <div class="home-s1">
+
+                <div class="ol">
+                    <a href="/chairman" class="li">
+                        <div class="imgbox">
+                            <img src="/static/picture/habico1.png" alt="">
+                        </div>
+                        <div class="txtbox">会长致辞</div>
+                    </a>
+                    <a href="/about#jg" class="li">
+                        <div class="imgbox">
+                            <img src="/static/picture/habico2.png" alt="">
+                        </div>
+                        <div class="txtbox">组织架构</div>
+                    </a>
+                    <a href="/about#zhzc" class="li">
+                        <div class="imgbox">
+                            <img src="/static/picture/habico3.png" alt="">
+                        </div>
+                        <div class="txtbox">商会章程</div>
+                    </a>
+                    <a href="/" class="li">
+                        <div class="imgbox">
+                            <img src="/static/picture/habico4.png" alt="">
+                        </div>
+                        <div class="txtbox">会员查询</div>
+                    </a>
+                </div>
+
+                                <div class="lef">
+                                    <div class="h1">关于我们</div>
+                                    <div class="p">
+									   <a href="/about">{{ settings.site_intro[:100] }}...>>更多</a>
+                                    </div><div class="ul">
+                                        <div class="li">
+                                            <div class="imgbox">
+                                                <img src="/static/picture/hab1.png" alt="">
+                                            </div><div class="txtbox">
+                                                <div class="h3 counters">{{ settings.site_founded_year or settings.get('site_founded_year', '2025') }}</div>
+                                                <div class="h4">商会成立于{{ settings.get('site_founded_year', '2025') }}年</div>
+                                            </div>
+                                        </div>
+                                        <div class="li">
+                                            <div class="imgbox"><img src="/static/picture/hab2.png" alt=""></div>
+                                            <div class="txtbox">
+                                                <div class="h3 counters">{{ settings.site_member_count or settings.get('site_member_count', '23') }}</div>
+                                                <div class="h4">家理事单位</div>
+                                            </div>
+                                        </div>
+                                        <div class="li">
+                                            <div class="imgbox">
+                                                <img src="/static/picture/hab3.png" alt="">
+                                            </div>
+                                            <div class="txtbox">
+                                                <div class="h3 counters">{{ settings.site_member_units or settings.get('site_member_units', '200+') }}</div>
+                                                <div class="h4">有效会员单位</div>
+                                            </div>
+                                        </div>
+                                        <div class="li">
+                                            <div class="imgbox">
+                                                <img src="/static/picture/hab4.png" alt=""></div>
+                                                <div class="txtbox">
+                                                    <div class="h3 counters">{{ settings.site_industry_count or settings.get('site_industry_count', '12') }}</div>
+                                                    <div class="h4">{{ settings.get('site_industry_count', '12') }}个行业分会</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="rig pcshow">
+                                        <div class="imgbox">
+                                            <div class="swiper habs">
+                                                <div class="swiper-wrapper">
+                                                    {% for article in chamber_news %}
+                                                    <div class="swiper-slide"><a href="/article/{{ article.id }}"><img src="{% if article.cover_image %}{{ article.cover_image }}{% else %}/static/image/G_001.jpg{% endif %}" alt="{{ article.title }}"></a></div>
+                                                    {% endfor %}
+                                                    {% if chamber_featured %}
+                                                    <div class="swiper-slide"><a href="/article/{{ chamber_featured.id }}"><img src="{% if chamber_featured.cover_image %}{{ chamber_featured.cover_image }}{% else %}/static/image/G_005.jpg{% endif %}" alt="{{ chamber_featured.title }}"></a></div>
+                                                    {% endif %}
+                                                </div>/upload/image/20260103/1767424191667440.jpg" alt=""></div>
+
+                                                </div>
+                                                <div class="swiper-pagination-habs"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+            </div>
+
+            <div class="home-s2">
+                <div class="hometit">
+                    商会动态
+                    <a href="/category/1">
+                        查看更多
+                        <svg width="21" height="13" viewbox="0 0 21 13" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 6.5H20M20 6.5L14.5 1M20 6.5L14.5 12"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="hs2conta">
+                    {% if chamber_featured %}
+                    <a href="/article/{{ chamber_featured.id }}" class="lef">
+                        <div class="imgbox">
+                            <img src="{% if chamber_featured.cover_image %}{{ chamber_featured.cover_image }}{% else %}/static/image/G_006.jpg{% endif %}" alt="">
+                        </div>
+                        <div class="txtbox">
+                            <div class="h1">{{ chamber_featured.title }}</div>
+                            <div class="h2">{{ chamber_featured.created_at[:10] }}</div>
+                        </div>
+                    </a>
+                    {% endif %}
+                    <div class="rig">
+                        <div class="ul">
+                            {% for article in chamber_news[:4] %}
+                            <a href="/article/{{ article.id }}" class="li">
+                                <div class="h3">{{ article.title }}</div>
+                                <div class="h4">{{ article.created_at[:10] }}</div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="home-s4">
+                <div class="hometit">
+                    经贸信息
+                    <a href="/category/2">
+                        查看更多
+                        <svg width="21" height="13" viewbox="0 0 21 13" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 6.5H20M20 6.5L14.5 1M20 6.5L14.5 12"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="ul">
+                    {% for article in trade_news %}
+                    <a href="/article/{{ article.id }}" class="li">
+                        <div class="imgbox">
+                            <img src="{% if article.cover_image %}{{ article.cover_image }}{% else %}/static/picture/tzggico.png{% endif %}" alt="">
+                        </div>
+                        <div class="txtbox">
+                            <div class="h1">{{ article.title }}</div>
+                            <div class="h2">{{ article.summary[:80] }}{% if article.summary|length > 80 %}...{% endif %}</div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>            </div>
+
+            <div class="home-s5">
+                <div class="hometit">
+                    老挝风情
+                    <a href="/category/4">
+                        查看更多
+                        <svg width="21" height="13" viewbox="0 0 21 13" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 6.5H20M20 6.5L14.5 1M20 6.5L14.5 12"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="ul">
+                    {% for article in culture_news %}
+                    <a href="/article/{{ article.id }}" class="li">
+                        <div class="imgbox">
+                            <img src="{% if article.cover_image %}{{ article.cover_image }}{% else %}/static/picture/tzggico.png{% endif %}" alt="">
+                        </div>
+                        <div class="txtbox">
+                            <div class="h1">{{ article.title }}</div>
+                            <div class="h2">{{ article.created_at[:10] }}</div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="home-s6">
+                <div class="hometit">
+                    <div class="titc1">
+                        <span class="">理事风采</span>
+
+                    </div>
+
+                    <div class="titc2">
+                        <a href="/council_member">
+                            查看更多
+                            <svg width="21" height="13" viewbox="0 0 21 13" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6.5H20M20 6.5L14.5 1M20 6.5L14.5 12"></path>
+                            </svg>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="dws">
+
+                    <div class="swiper homes6s">
+                        <div class="swiper-wrapper">
+
+                                    {% for member in members %}
+                                    <div class="swiper-slide" title="<p>{{ member.company }}&nbsp;&nbsp;{{ member.name }}</p>">
+                                        <img src="{{ member.avatar or '/static/image/G_001.jpg' }}" alt="{{ member.name }}">
+                                    </div>
+                                {% endfor %}
+                                
+                        </div>
+                        <div class="swiper-pagination-dws"></div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                var habs = new Swiper('.habs', {
+                    autoplay: true,
+                    pagination: {
+                        el: '.swiper-pagination-habs',
+                        clickable: true
+                    }
+                })
+
+                var homes6s = new Swiper('.homes6s', {
+                    autoplay: {
+                        delay: 5000
+                    },
+                    slidesPerView: 6,
+                    slidesPerGroup: 6,
+                    spaceBetween: 33,
+                    pagination: {
+                        el: '.swiper-pagination-dws',
+                        clickable: true
+                    },
+                    breakpoints: {
+                        320: {
+                            slidesPerView: 2,
+                            slidesPerGroup: 2,
+                            spaceBetween: 20,
+                            grid: {
+                                fill: 'row',
+                                rows: 5,
+                            },
+                        },
+                        751: {
+                            slidesPerView: 6,
+                            spaceBetween: 33,
+                            grid: {},
+                        }
+                    }
+                })
+
+                $('.hometit .titc1 span').hover(function () {
+                    $(this).addClass('active').siblings().removeClass('active')
+                    var i = $(this).index()
+                    $('.hometit .titc2 a').hide()
+                    $('.hometit .titc2 a').eq(i).css('display', 'flex')
+                    $('.dws .swiper').hide()
+                    $('.dws .swiper').eq(i).show()
+                })
+
+                var wind = $(window).width()
+                if (wind <= 750) {
+                    $('.home-s5').addClass('swiper')
+                    $('.home-s5 .ul').addClass('swiper-wrapper')
+                    $('.home-s5 .ul .li').addClass('swiper-slide')
+
+                    // $(`<div class="swiper-pagination"></div>`).append($('.home-s5'))
+                    $('.home-s5').append($(`<div class="swiper-pagination-dws"></div>`))
+                    var mbfq = new Swiper('.home-s5', {
+                        slidesPerView: 1.4,
+                        pagination: {
+                            el: '.home-s5 .swiper-pagination-dws',
+                            clickable: true
+                        }
+                    })
+                }
+            </script>
+
+
+
+
+
+
+
+        </div>
+
+    </div>
+
+    <script>
+        var a = new Swiper(".pcs", {
+            autoplay: {
+                delay: 10000,
+            },
+            loop: true,
+            pagination: {
+                el: '.banner .swiper-pagination-c',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        })
+
+        const b = new Swiper('.mbs', {
+
+            loop: true,
+            autoplay: true,
+            navigation: {
+                  nextEl: '.swiper-button-next',
+                  prevEl: '.swiper-button-prev',
+                },
+            pagination: {
+                el: '.mbanner .swiper-pagination',
+                clickable: true,
+            }
+        })
+
+
+
+    </script>
+
+
+
+    <div id="pnl_xuanfu">
+	{% include "_footer.html" %}
+
+    </div>
+
+
+    <!-- 手机foot -->
+    <div class="mfooter">
+        <ul>
+            <li><a>
+                关于我们</a></li>
+            <li><a>
+                商会动态</a></li>
+            <li><a>
+                商会成员</a></li>
+            <li><a>
+                </a></li>
+            <li><a>
+                </a></li>
+        </ul>
+
+          </div>
+
+<script>
+
+           $(function() {
+               if($('.fixfooter li').length == 2) {
+                   $('.fixfooter').addClass('fix-2')
+                   $('.mfooter').addClass('fix-2p')
+               }
+               if($('.fixfooter li').length == 3) {
+                   $('.fixfooter').addClass('fix-3')
+                    $('.mfooter').addClass('fix-3p')
+               }
+               if($('.fixfooter li').length == 4) {
+                   $('.fixfooter').addClass('fix-4')
+                    $('.mfooter').addClass('fix-4p')
+               }
+           })
+
+
+</script>
+<!--footer-->
+<script>
+
+
+           var flag1=false
+
+   $('.search11').click(function(){
+     $(this).toggleClass('cur');
+      if ($(this).hasClass('cur')) {
+        $('.search11').attr('src', '/static/picture/delte.png')
+            $('.inputs').fadeIn();
+
+    } else {
+       $('.inputs').fadeOut();
+     $('.search11').attr('src', '/static/picture/search (1).png')
+
+    }
+
+        })
+
+$('.caidan').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.droplist').fadeIn();
+ $('.caidan').attr('src', '/static/picture/delte.png')
+
+    } else {
+        $('.droplist').fadeOut();
+     $('.caidan').attr('src', '/static/picture/muen.png')
+
+    }
+});
+$('.droplist').on('click', 'li>a', function (e) {
+    var li = $(this).parent('li');
+
+    if (li.find('ul').length > 0) {
+        li.siblings().find('ul').hide();
+        li.siblings().children('a').removeClass('current');
+        $(this).toggleClass('current');
+        li.find('ul').stop(true, true).slideToggle();
+        e.preventDefault();
+    }
+})
+
+        var tids;
+        var flag = false;
+
+$('.headtab>li').hover(function() {
+     clearTimeout(tids)
+    tids = setTimeout(()=>{
+           $(this).find('.tabs-box').stop().slideDown()
+    },100)
+},function() {
+    clearTimeout(tids)
+    $('.tabs-box').hide()
+})
+
+        var wind = $(window).width()
+
+        if(wind>750) {
+            $('.headsuper .rig .imgbox').hover(function () {
+                $(this).find('.xlsbox').stop().fadeIn(500)
+            }, function () {
+                $(this).find('.xlsbox').stop().hide()
+            })
+        } else {
+            $('.headsuper .rig .imgbox').click(function() {
+                $(this).find('.xlsbox').stop().toggle()
+            })
+        }
+
+
+        $('.ynfp1 .imgbox').hover(function () {
+            $(this).find('.xlsbox').stop().fadeIn(500)
+        }, function () {
+            $(this).find('.xlsbox').stop().hide()
+        })
+
+
+        if(wind>750) {
+            $('.toLinks').hover(function () {
+                $(this).find('.linksSelect').stop().slideDown()
+                $('.linksxzk').addClass('on')
+            }, function () {
+                $(this).find('.linksSelect').stop().hide()
+                $('.linksxzk').removeClass('on')
+            })
+        } else {
+            $('.toLinks').click(function() {
+                $(this).find('.linksSelect').stop().toggle()
+                $('.linksxzk').toggleClass('on')
+            })
+        }
+
+
+
+
+$('.sbox').mouseover(function(){
+
+    $('.tabs-box').hide()
+
+})
+$('.searchicon').click(function () {
+    flag = !flag
+    console.log(flag);
+    if (flag) {
+          $('.searchicons').attr('src', '/static/picture/del.png')
+        $('.searchicon').attr('src', '/static/picture/del.png')
+        $('.headtab').hide()
+        $('.headtab1').show()
+
+
+    } else {
+         $('.searchicons').attr('src', '/images/search(1).png')
+        $('.searchicon').attr('src', '/images/search(2).png')
+        $('.headtab1').hide()
+        $('.headtab').show()
+
+
+    }
+
+})
+       $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+
+        })
+
+$('.gzherm1').mouseenter(function () {
+
+    $('.gzhkunag1').fadeIn("slow")
+})
+$('.gzherm1').mouseleave(function () {
+
+    $('.gzhkunag1').hide()
+})
+$('.yuyanqiehuan1').mouseenter(function () {
+
+    $('.xuanyy').fadeIn("slow")
+})
+$('.yuyanqiehuan1').mouseleave(function () {
+
+    $('.xuanyy').hide()
+})
+$(window).scroll(function () {
+    $('.tabs-box').hide()
+    if ($(this).scrollTop() > 0) {
+        $('.head').attr("class",'head1')
+        $('.sbox').mouseover(function () {
+        $('.head').attr("class",'head1')
+        })
+
+    } else {
+        $('.head1').attr("class",'head')
+
+        $('.head').mouseover(function () {
+            $('.head').attr("class",'head1')
+        })
+        $('.sbox').mouseover(function () {
+
+            $('.head1').attr("class",'head')
+
+
+        })
+
+    }
+})
+
+
+   $(window).scroll(function () {
+        if ($(this).scrollTop() > 769) {
+
+
+            $('.rightnav').show()
+
+        } else {
+            $('.rightnav').hide()
+
+        }
+    })
+
+  $(".rvan5").click(function () {
+        $("body,html").animate({
+            scrollTop: 0
+        }, 300)
+    });
+    $('.rvan5').mousemove(function () {
+
+$('.rvan5').css('color', '#C8C8C8')
+    })
+
+    $('.rvan5').mouseout(function () {
+
+        $('.rvan5').css('color', 'black')
+    })
+    $('.rvan4').mousemove(function () {
+
+        $('.dianhua').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan4').mouseout(function () {
+
+        $('.dianhua').hide()
+    })
+    $('.rvan3').mousemove(function () {
+
+        $('.douyin').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan3').mouseout(function () {
+
+        $('.douyin').hide()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mousemove(function () {
+
+        $('.ckwxewm').show()
+        $('.lxbg').hide()
+    })
+    $('.rvan2').mouseout(function () {
+
+        $('.ckwxewm').hide()
+
+    })
+
+    $('.rvan1').mousemove(function () {
+
+
+        $('.lxbg').show()
+    })
+    $('.rvan1').mouseout(function () {
+
+        // $('.lxbg').hide()
+    })
+    $('.gbzx').click(function () {
+        $('.lxbg').hide()
+    })
+
+// pcfoot
+
+$('.mnav').click(function () {
+    $(this).toggleClass('current');
+    if ($(this).hasClass('current')) {
+        $('.mbjj').fadeIn();
+
+    } else {
+        $('.mbjj').fadeOut();
+    }
+});
+    $(document).ready(function(){
+  $('.tabs-box img').wrap('<div class="timgs"></div>');
+});
+ $('.ckmim img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#iptpwd').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#iptpwd').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.ckmim1 img').click(function(){
+            console.log($(this).attr('src'));
+            var Src=$(this).attr('src')
+            if(Src=='/static/picture/eye1.png'){
+                $('#ipt_pwd2').attr('type','text')
+                $(this).attr('src','/static/picture/eye2.png')
+            }else if(Src=='/static/picture/eye2.png'){
+                $('#ipt_pwd2').attr('type','password')
+                $(this).attr('src','/static/picture/eye1.png')
+            }
+        })
+        $('.closecard').click(function () {
+            $('.loginbox').hide()
+        })
+        $('.loginin').click(function () {
+            $('.loginbox').show()
+            $('.logincard').show()
+            $('.registercard').hide()
+        })
+        $('.registerin').click(function () {
+            $('.logincard').hide()
+            $('.registercard').show()
+        })
+        $('.waytologin').click(function () {
+            $(this).toggleClass('logbyyzm');
+            if ($(this).hasClass('logbyyzm')) {
+                $(this).html('我要用密码登录')
+               // $('.loiway input').attr("placeholder", "短信验证码")
+               $('.getyzm').attr("style", "display:block;")
+
+               $('#ipt_code').show()
+               $('#iptpwd').hide()
+                $('.ckmim').hide()
+               $('.loginwa1').hide()
+               $('.loginwa2').show()
+            } else {
+                $(this).html('我要用验证码登录')
+                //$('.loiway input').attr("placeholder", "密码")
+                $('.getyzm').hide()
+                $('.ckmim').show()
+                 $('#ipt_code').hide()
+               $('#iptpwd').show()
+
+               $('.loginwa1').show()
+               $('.loginwa2').hide()
+            }
+        })
+
+        const counterUp = window.counterUp.default
+        const callback = entries => {
+            entries.forEach(entry => {
+                const el = entry.target
+                if (entry.isIntersecting && !el.classList.contains('is-visible')) {
+                    counterUp(el, {
+                        duration: 500,
+                        delay: 10,
+                    })
+                    el.classList.add('is-visible')
+                } else {
+                    el.classList.remove('is-visible')
+                }
+            })
+        }
+        const IO = new IntersectionObserver(callback, {
+            threshold: 1
+        })
+        const els = document.querySelectorAll('.counters')
+        els.forEach((el) => { IO.observe(el) })
+
+</script>
+    <script src="/static/js/new.js"></script>
+
+
+
+</body>
+</html>
