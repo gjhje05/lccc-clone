@@ -1,4 +1,4 @@
-ï»¿* {
+* {
     margin: 0;
     padding: 0;
 }
@@ -79,7 +79,7 @@ body {
 
 
 
-/* å»é™¤åˆ—è¡¨é»˜è®¤æ ·å¼ */
+/* È¥³ıÁĞ±íÄ¬ÈÏÑùÊ½ */
 ul,
 ol {
     list-style: none;
@@ -145,7 +145,7 @@ img {
 
     position: relative;
  
-    top: -1.8rem;  /*åç§»é‡*/
+    top: -1.8rem;  /*Æ«ÒÆÁ¿*/
  
     display: block;
  
@@ -667,7 +667,7 @@ justify-content: center;
     text-align: left;
     color: #454545;
 }
-   /* åº•éƒ¨ */
+   /* µ×²¿ */
    .foot {
     width: 100%;
     /* height: 5.4rem; */
@@ -1155,7 +1155,7 @@ text-indent: 2em;
 .search11 {
     margin-right: .41rem;
 }
-/*æ‰‹æœºèœå•*/
+/*ÊÖ»ú²Ëµ¥*/
 .droplist { display:none; width:100%; height:100%; z-index:100; position:fixed; top:1.1rem; bottom:0; left:50%; margin-left:-50%; background-color:#F8F8F8; z-index: 1000;padding-top: 0.3rem;}
 .droplist > ul { overflow-y:auto; padding:0  0.3rem; height:92%; }
 .droplist > ul > li { cursor:pointer; }
@@ -1329,7 +1329,7 @@ transition: transform 0.5s;
     height: 30px;
    cursor: pointer;
     position: absolute;
-    background-image: url(../image/è·³åŠ¨ç®­å¤´.png);
+    background-image: url(../image/Ìø¶¯¼ıÍ·.png);
     background-repeat: no-repeat;
     background-size: auto;
     background-position: center;
@@ -1454,7 +1454,7 @@ transition: transform 0.5s;
     margin-right: .13rem;
 }
  
-  /* ====================å¤§äº‹è®°========================== */
+  /* ====================´óÊÂ¼Ç========================== */
 
 
 
@@ -1639,7 +1639,7 @@ transform: translateY(-0.35rem);
     background: none;
     border: 1px solid #CE1127;
 }
-    /* ====================ç±»åˆ«åˆ—è¡¨========================== */
+    /* ====================Àà±ğÁĞ±í========================== */
 
    .leibiecen{
     width:100% ;
@@ -1676,7 +1676,7 @@ text-align: center;
 color: #3d3d3d;
    }
 
-     /* ====================è”ç³»ä¿¡æ¯3========================== */
+     /* ====================ÁªÏµĞÅÏ¢3========================== */
 
  
 
@@ -1910,7 +1910,7 @@ cursor: pointer;
     .getup:hover span{
         color: #CE1127;
     }
-       /* ====================å›¾ç‰‡åˆ—è¡¨4========================== */
+       /* ====================Í¼Æ¬ÁĞ±í4========================== */
 
        .wzlb{
   
@@ -2135,7 +2135,7 @@ cursor: pointer;
               width: 0.16rem;
               height: 0.13rem;
           }
-          /* ====================å›¾ç‰‡åˆ—è¡¨5========================== */
+          /* ====================Í¼Æ¬ÁĞ±í5========================== */
     .tplbtoptu {
         background-image: url(../image/tplistbgi11.png);
     }
@@ -2341,7 +2341,7 @@ color: #70767c;
         margin-right: .13rem;
     }
 
-      /* ====================æ–‡ä»¶ä¸‹è½½2========================== */
+      /* ====================ÎÄ¼şÏÂÔØ2========================== */
 
    
     /* .wjxzcen {
@@ -2474,7 +2474,7 @@ color: #70767c;
     .wjtitle p {
         color: #FFFFFF !important;
     }
- /* ====================åœ¨çº¿æ‹›è˜å²—ä½2========================== */
+ /* ====================ÔÚÏßÕĞÆ¸¸ÚÎ»2========================== */
 
 
 
@@ -2950,7 +2950,7 @@ margin-left: .21rem;
 }
 
 
-/* M0æ–‡ç« åˆ—è¡¨ */
+/* M0ÎÄÕÂÁĞ±í */
 .wzlb{
   
     background-image: url(../images/news_banner\ 1.png);
@@ -3612,7 +3612,7 @@ text-align: left;
 color: #666666;
 }
 
-  /* ====================M10å•é¡µ==========================    background-image: url(../images/danyebgi.png);
+  /* ====================M10µ¥Ò³==========================    background-image: url(../images/danyebgi.png);
     position: relative;
     padding: 4.17rem calc((100vw - 15rem)/2);*/
 
@@ -4043,7 +4043,7 @@ padding-left: 0.25rem;
 
 
 
- /*ç½‘ç«™åœ°å›¾*/
+ /*ÍøÕ¾µØÍ¼*/
  .sitemap { overflow: hidden; background: #ebebeb; padding-bottom: .5rem;padding-left: 1px;padding-right: 1px; line-height: .25rem; }
  .sitemap .sitemap-box { overflow: hidden; width: 100%; margin: .4rem auto 0 auto; background: #ffffff; padding: .5rem .4rem; }
  .sitemap .sitemap-box dl { overflow: hidden; margin: 0 0 .15rem 0; }
@@ -4319,7 +4319,7 @@ flex: 1;
     width: 100%;
     height: 100%;
 }
-/* å¼¹çª— */
+/* µ¯´° */
 .makeform {
     width: 100vw;
     height: 100vh;
@@ -4382,7 +4382,7 @@ flex: 1;
     display: inline-block;
     width: .09rem;
     height: .09rem;
-    background-image: url(http://www.chinachamber.co/images/xinxinhao.png);
+    background-image: url(https://www.chinachamber.co/images/xinxinhao.png);
     background-repeat: no-repeat;
     background-size: .09rem .09rem;
     position: relative;
@@ -4432,28 +4432,28 @@ border: 1px solid #D1D1D1;padding: .05rem;
   }
   
   .makeform .inps:nth-of-type(1) {
-    background-image: url(http://www.chinachamber.co/images/xinxinhao.png);
+    background-image: url(https://www.chinachamber.co/images/xinxinhao.png);
     background-repeat: no-repeat;
     background-size: .09rem .09rem;
     background-position: .7rem .181rem;
   }
   
   .makeform .inps[type='text']:nth-of-type(2) {
-    background-image: url(http://www.chinachamber.co/images/xinxinhao.png);
+    background-image: url(https://www.chinachamber.co/images/xinxinhao.png);
     background-repeat: no-repeat;
     background-size: .09rem .09rem;
     background-position: .7rem .181rem;
   }
   
   .makeform .inps[type='text']:nth-of-type(3) {
-    background-image: url(http://www.chinachamber.co/images/xinxinhao.png);
+    background-image: url(https://www.chinachamber.co/images/xinxinhao.png);
     background-repeat: no-repeat;
     background-size: .09rem .09rem;
     background-position: .7rem .181rem;
   }
   
   .makeform .inps[type='text']:nth-of-type(4) {
-    background-image: url(http://www.chinachamber.co/images/xinxinhao.png);
+    background-image: url(https://www.chinachamber.co/images/xinxinhao.png);
     background-repeat: no-repeat;
     background-size: .09rem .09rem;
     background-position: .7rem .181rem;
@@ -4479,7 +4479,7 @@ border: 1px solid #D1D1D1;padding: .05rem;
     width: 49%;
     height: .6rem;
     padding-left: .23rem;
-    background-image: url(http://www.chinachamber.co/images/buyjt1.png);
+    background-image: url(https://www.chinachamber.co/images/buyjt1.png);
     background-repeat: no-repeat;
     background-position: right .23rem top .23rem;
     background-size: .14rem .1rem;
@@ -5814,7 +5814,7 @@ height: .01rem;
 }
 
 
-/*********fyåˆ†é¡µæ ·å¼*********/ 
+/*********fy·ÖÒ³ÑùÊ½*********/ 
 .fy{overflow: hidden;margin-top:0.65rem;text-align: center;}
 .fy-con{overflow: hidden;display: inline-block;}
 .fy-con .pre{width:0.75rem; margin-right:0.13rem; margin-left: 0.13rem;}
@@ -6126,7 +6126,7 @@ border: none !important;
             margin-bottom: -0.15rem;
         }
         .container::-webkit-scrollbar {
-  width: 0; /* éšè—æ»šåŠ¨æ¡ */
+  width: 0; /* Òş²Ø¹ö¶¯Ìõ */
   height: 0;
 }
 .sTh .container ul {
@@ -7186,7 +7186,7 @@ margin-bottom: .44rem;
     }
 }
 
-/* é¦–é¡µ2 */
+/* Ê×Ò³2 */
 .xinwct {
     padding: 0.94rem 2.01rem 1.5rem;
     background-image: url(../image/xwzxbg.jpg);
@@ -9576,7 +9576,7 @@ margin-bottom: .53rem;
                 margin-bottom: -0.15rem;
             }
             .container::-webkit-scrollbar {
-      width: 0; /* éšè—æ»šåŠ¨æ¡ */
+      width: 0; /* Òş²Ø¹ö¶¯Ìõ */
       height: 0;
     }
     .sTh .container ul {
@@ -9909,7 +9909,7 @@ margin-bottom: .53rem;
 }
 
 
-/* æ–‡ç« åˆ—è¡¨6 */
+/* ÎÄÕÂÁĞ±í6 */
 .art6 .xinwenlist {
     position: relative;
     padding: .39rem .4rem .32rem;
@@ -10594,7 +10594,7 @@ display: flex;
         overflow: auto;
     }
     .sonNews .ul::-webkit-scrollbar {
-        display: none; /* éšè—æ»šåŠ¨æ¡ */
+        display: none; /* Òş²Ø¹ö¶¯Ìõ */
       }
       
 
